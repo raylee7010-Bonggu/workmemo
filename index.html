@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#0046ff">
 <!--
-  업무 메모장 v1.5.2 · 홈 화면판(이 기기에만 저장) (2026-12-03) — 📅 일정(캘린더·회의·약속·알림) + 📝 메모(노트·표·개념도·글·양식·첨부 파일)
-  기준: 업무도구 템플릿 v1.4 (화면 모드·저장 폴더 EZFS·HTML로 저장) + 상속증여세법 3단비교 메모장(2026-11-25 노트 양식)
+  업무 메모장 v1.7 · 홈 화면판(이 기기에만 저장) (2026-12-29) — 📅 일정(캘린더·회의·약속·알림) + 📝 메모(노트·표·개념도·그래프·글·양식·첨부 파일)
+  기준: 업무도구 템플릿 v1.5 (글꼴: 맥 Apple SD Gothic Neo · 윈도우 내장 Pretendard · 화면 모드·저장 폴더 EZFS·HTML로 저장) + 상속증여세법 3단비교 메모장(2026-11-25 노트 양식)
   소스: _개발소스/build.py 로 만든다(이 파일을 손으로 고치지 말 것)
 -->
 <style>
@@ -96,8 +96,8 @@
   --modal-width:560px;
   --modal-width-wide:720px;
   --focus-ring:2px;
-  --font-body:"Apple SD Gothic Neo","AppleSDGothicNeo","EZGothic","Malgun Gothic","맑은 고딕",sans-serif;
-  --font-num:"Apple SD Gothic Neo","AppleSDGothicNeo","EZGothic","Malgun Gothic","맑은 고딕",sans-serif;
+  --font-body:"Apple SD Gothic Neo","AppleSDGothicNeo","Pretendard","EZGothic","Malgun Gothic","맑은 고딕",sans-serif;
+  --font-num:"Apple SD Gothic Neo","AppleSDGothicNeo","Pretendard","EZGothic","Malgun Gothic","맑은 고딕",sans-serif;
   --font-mono:ui-monospace,Menlo,monospace;
 }
 html[data-ez="white"]{--bg:#ffffff;--surface:#ffffff;--surface-2:#f5f6f8;--ink:#111827;--ink2:#4b5563;--muted:#6b7280;--line:#d1d5db;--grid:#e5e7eb;--border:rgba(17,24,39,0.12);--accent:#1c5cab;--accent-soft:#e8f0fb;--on-accent:#ffffff;--side:#0046ff;--side-ink:#ffffff;--side-active-bg:#ffffff;--side-active:#0046ff;--side-tag:#ffd400;--side-tag-ink:#1b1b1b;--ok:#0a7d32;--ok-soft:#e3f4e8;--warn:#8a5d00;--warn-soft:#fdf1d3;--neg:#c0312e;--neg-soft:#fbe4e3;--sev-warn:#f2a900;--shadow-panel:0 1px 3px rgba(17,24,39,0.06);--shadow-toast:0 8px 24px rgba(17,24,39,0.25);color-scheme:light}
@@ -420,7 +420,7 @@ table.mt .fl{animation:mmfl 1.8s ease}
 #mmMap .rz{cursor:ew-resize}
 #mmMap .rf{cursor:pointer}
 #mmMap .ed{cursor:pointer}
-.mm-ed{position:absolute;z-index:6;border:2px solid #6366f1;border-radius:7px;padding:6px 8px;font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;text-align:center;resize:none;background:#fff;box-shadow:0 6px 18px rgba(15,23,42,.2);outline:none;overflow:hidden;color:#1f2937}
+.mm-ed{position:absolute;z-index:6;border:2px solid #6366f1;border-radius:7px;padding:6px 8px;font-family:'Apple SD Gothic Neo','AppleSDGothicNeo','Pretendard','EZGothic','Malgun Gothic','맑은 고딕',sans-serif;text-align:center;resize:none;background:#fff;box-shadow:0 6px 18px rgba(15,23,42,.2);outline:none;overflow:hidden;color:#1f2937}
 .mm-empty{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);text-align:center;color:#94a3b8;font-size:14px;pointer-events:none;line-height:1.9;white-space:nowrap}
 .mm-empty b{color:#64748b}
 .mm-hint{flex:none;display:none;font-size:11.5px;color:#64748b;padding:4px 10px;border-top:1px solid #e2e8f0;background:#f8fafc;line-height:1.55;max-height:1.55em;overflow:hidden;cursor:pointer;position:relative;padding-right:74px;white-space:nowrap;text-overflow:ellipsis}
@@ -642,7 +642,7 @@ table.mt th.ta-r .hn,#mmPrint th.ta-r{text-align:right}
 body.mm-printing>*:not(#mmPrint){display:none!important}
 body.mm-printing{padding:0!important;margin:0!important;background:#fff!important}
 body.mm-printing #mmPrint{display:block!important}
-#mmPrint{font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#111;font-size:10pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#mmPrint{font-family:'Apple SD Gothic Neo','AppleSDGothicNeo','Pretendard','EZGothic','Malgun Gothic','맑은 고딕',sans-serif;color:#111;font-size:10pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #mmPrint .pt{font-size:15pt;font-weight:700;border-bottom:2px solid #1e3a8a;padding-bottom:4px;margin-bottom:8px}
 #mmPrint .pt small{font-size:9pt;color:#64748b;font-weight:400;margin-left:8px}
 #mmPrint h2{font-size:12pt;margin:14px 0 6px;break-after:avoid;page-break-after:avoid}
@@ -794,6 +794,68 @@ table.mt th.rsel{background:#a5b4fc;box-shadow:inset 0 0 0 1px #4338ca}
 
 /* 아이패드판: 인쇄·그림 복사 단추 숨김 (claude.ai 화면에서는 막힘) */
 #memo [data-act=print],#memo [data-act=copyImg]{display:none!important}
+
+/* ── 그래프 그리는 판 (gpad.css) ── */
+/* ── 그래프 그리는 판(GPad). 색은 --gp… 이름으로만 쓰고, 화면마다 그 이름에 제 색을 넣는다 */
+.gp,.gpv{--gp0:#17150f;--gp1:#c62828;--gp2:#1456c8;--gp3:#1a7f3c;--gp4:#c25e00;--gp-grid:#dcd8cb;--gp-paper:#fff;--gp-bg:#fff;--gp-ink:#17150f;--gp-line:#dcd8cb;--gp-soft:#f5f2e8;--gp-btn:#17150f;--gp-btnink:#fff;--gp-sub:#5d584b}
+.gpv{max-width:100%;height:auto;display:block;overflow:visible}
+.gps0{stroke:var(--gp0)}.gps1{stroke:var(--gp1)}.gps2{stroke:var(--gp2)}.gps3{stroke:var(--gp3)}.gps4{stroke:var(--gp4)}.gpsn{stroke:none}
+.gpf0{fill:var(--gp0)}.gpf1{fill:var(--gp1)}.gpf2{fill:var(--gp2)}.gpf3{fill:var(--gp3)}.gpf4{fill:var(--gp4)}.gpfn{fill:none}
+.gpb0{background:var(--gp0)}.gpb1{background:var(--gp1)}.gpb2{background:var(--gp2)}.gpb3{background:var(--gp3)}.gpb4{background:var(--gp4)}
+.gpg{stroke:var(--gp-grid)}
+dialog.gp{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--gp-bg);color:var(--gp-ink);overscroll-behavior:contain;overflow:hidden}
+dialog.gp[open]{display:grid;grid-template:"top" auto "ask" auto "tx" auto "stage" minmax(0,1fr) "say" auto "tools" auto "opts" auto / minmax(0,1fr)}
+dialog.gp::backdrop{background:var(--gp-bg)}
+.gp [hidden]{display:none!important}
+.gp button{font:inherit;color:inherit;cursor:pointer;margin:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:none;text-transform:none;letter-spacing:0}
+.gp-top{grid-area:top;display:flex;align-items:center;gap:.4rem;padding:.45rem .6rem;padding-top:max(.45rem,env(safe-area-inset-top));border-bottom:1px solid var(--gp-line)}
+.gp-h{flex:1;min-width:0;font-size:1rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.gp .gp-b{min-height:40px;min-width:0;width:auto;padding:0 .75rem;border:1px solid var(--gp-line);border-radius:10px;background:var(--gp-bg);color:var(--gp-ink);font-size:.9rem;font-weight:600;line-height:1.2;white-space:nowrap}
+.gp .gp-b[aria-pressed=true],.gp .gp-go{background:var(--gp-btn);color:var(--gp-btnink);border-color:var(--gp-btn)}
+.gp .gp-b:disabled{opacity:.35;cursor:default}
+.gp .gp-ic{width:40px;padding:0;display:grid;place-items:center}
+.gp-ic svg,.gp-tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.gp-ask{grid-area:ask;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.55rem .7rem;background:var(--gp-soft);border-bottom:1px solid var(--gp-line);font-weight:600}
+.gp-ask span{flex:1;min-width:9rem}
+.gp-tx{grid-area:tx;padding:.45rem .6rem;padding-top:max(.45rem,env(safe-area-inset-top));border-bottom:1px solid var(--gp-line);display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;min-width:0}
+.gp-txr{display:flex;gap:.4rem;min-width:0;flex:1 1 21rem}
+.gp .gp-ti{flex:1;min-width:0;width:auto;min-height:40px;margin:0;font:inherit;font-size:16px;padding:0 .7rem;border:1.5px solid var(--gp-ink);border-radius:10px;background:var(--gp-paper);color:var(--gp-ink)}
+.gp-sy{display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 21rem}
+.gp .gp-sy button{flex:none;min-width:36px;min-height:36px;width:auto;padding:0 .55rem;border:1px solid var(--gp-line);border-radius:8px;background:var(--gp-bg);color:var(--gp-ink);font-size:.95rem;font-weight:500;white-space:nowrap}
+.gp-stage{grid-area:stage;position:relative;min-height:0;min-width:0;display:grid;place-items:end center;padding-bottom:5px;background:var(--gp-soft);overflow:hidden}
+.gp-paper{position:relative;background:var(--gp-paper);box-shadow:0 0 0 1px var(--gp-line);border-radius:4px}
+.gp-fl{position:absolute;display:flex;gap:.3rem;padding:.25rem;border-radius:12px;background:var(--gp-bg);box-shadow:0 0 0 1px var(--gp-line),0 4px 14px rgba(0,0,0,.18);z-index:1}
+.gp .gp-fl .gp-b{min-height:36px;padding:0 .7rem;font-size:.85rem}
+.gp-svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.gp-bg{fill:#000;fill-opacity:0}
+.gp-sb{fill:none;stroke:var(--gp2)}.gp-hd{fill:var(--gp-paper);stroke:var(--gp2)}
+.gp-say{grid-area:say;margin:0;padding:0 .7rem;font-size:.8rem;line-height:1.3;color:var(--gp-sub);height:2.95em;display:grid;place-items:center;overflow:hidden;text-align:center;text-wrap:balance}
+@media (min-width:700px){.gp-say{height:2em}}
+.gp-tools{grid-area:tools;display:flex;gap:1px;padding:.25rem .2rem;border-top:1px solid var(--gp-line);overflow-x:auto;scrollbar-width:none}
+.gp .gp-tools button{flex:1 0 32px;min-width:0;width:auto;min-height:50px;display:grid;justify-items:center;align-content:center;gap:2px;padding:4px 0 3px;border:0;border-radius:10px;background:none;color:var(--gp-ink);font-size:.66rem;font-weight:600;line-height:1.1;white-space:nowrap}
+.gp .gp-tools button[aria-pressed=true]{background:var(--gp-btn);color:var(--gp-btnink)}
+.gp-opts{grid-area:opts;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;padding:.35rem .6rem;padding-bottom:max(.5rem,env(safe-area-inset-bottom));border-top:1px solid var(--gp-line);min-width:0}
+.gp-menu{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;padding:.5rem .6rem;background:var(--gp-bg);border-top:1px solid var(--gp-line);box-shadow:0 -6px 16px rgba(0,0,0,.12)}
+.gp-grp{display:flex;gap:.25rem;align-items:center}
+.gp .gp-c,.gp .gp-w{width:34px;min-width:0;height:36px;min-height:0;padding:0;border:1.5px solid transparent;border-radius:9px;background:none;display:grid;place-items:center}
+.gp-c i{width:22px;height:22px;border-radius:50%;display:block;box-shadow:0 0 0 1px var(--gp-line)}
+.gp-w i{width:20px;display:block;border-radius:3px;background:var(--gp-ink)}
+.gp .gp-c[aria-pressed=true],.gp .gp-w[aria-pressed=true]{border-color:var(--gp-ink);background:var(--gp-soft)}
+.gp .gp-opts .gp-b,.gp .gp-menu .gp-b{min-height:36px;padding:0 .6rem;font-size:.82rem}
+.gp button:focus-visible,.gp .gp-ti:focus-visible{outline:2.5px solid var(--gp2);outline-offset:1px}
+@media (min-width:700px){.gp .gp-tools button{font-size:.8rem;min-height:56px;gap:3px}.gp-tools svg{width:24px;height:24px}}
+@media (orientation:landscape) and (max-height:540px){
+ dialog.gp[open]{grid-template:"top top top" auto "ask ask ask" auto "tx tx tx" auto "tools stage opts" minmax(0,1fr) "say say say" auto / auto minmax(0,1fr) minmax(0,12.5rem)}
+ .gp-tools{display:grid;grid-template-columns:repeat(2,46px);align-content:start;border-top:0;border-right:1px solid var(--gp-line);overflow-y:auto}
+ .gp .gp-tools button{min-height:44px}
+ .gp-opts{border-top:0;border-left:1px solid var(--gp-line);align-content:start;overflow-y:auto;padding-bottom:.35rem}
+ .gp-say{height:1.7em}
+ .gp-grp{flex-wrap:wrap}
+}
+
+/* 업무 메모장: 창 틀은 토큰으로 */
+dialog.gp{--gp-bg:var(--surface);--gp-ink:var(--ink);--gp-line:var(--border);--gp-soft:var(--surface-2);--gp-btn:var(--accent);--gp-btnink:var(--on-accent);--gp-sub:var(--ink2);font-family:var(--font-body)}
+dialog.gp .gp-ti{background:var(--surface);color:var(--ink)}
 
 </style>
 <style>
@@ -978,6 +1040,10 @@ html[data-ez="hc"] .ez-al{border:2px solid #000;border-left:8px solid var(--kc)}
 /* v1.2 — 데스크탑 알림 안내 띠(🏠 오늘) · 알림 카드의 켜기 단추 */
 .os-band{display:flex;align-items:center;justify-content:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding:10px 14px;border:1px solid var(--border);border-left:6px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,var(--surface));color:var(--ink);font-size:14px;line-height:1.5}
 .os-band[hidden]{display:none}
+/* 🖥 앱처럼 열기 카드(v1.6) */
+.appw-steps{margin:0;padding-left:20px;font-size:14px;line-height:1.75;color:var(--ink)}
+.appw-cmd{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:12.5px;line-height:1.5;word-break:break-all;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--ink);user-select:all}
+.appw-warn{background:var(--warn-soft);color:var(--warn);padding:9px 12px;border-radius:8px;font-size:13.5px;line-height:1.55}
 .os-band .row{flex:none}
 html[data-ez="hc"] .os-band{border:2px solid #000;border-left:8px solid var(--accent)}
 .ez-al .os-lnk{align-self:flex-end;background:none;border:0;padding:0;font:inherit;font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:underline;cursor:pointer}
@@ -1061,7 +1127,7 @@ section[data-page=cal]:has(.wk) .wk{flex:1 1 0;height:auto;min-height:0}
       <button role="radio" data-mode="beige" aria-checked="false"><span class="sw" style="background:#f5efe2"></span>베이지</button>
       <button role="radio" data-mode="dark" aria-checked="false"><span class="sw" style="background:#1a1e24"></span>다크</button>
     </div></div>
-  <div class="nav-foot"><div class="ez-slot"><button type="button" class="cl-chip ok" id="pwChip" title="저장 상태 — 누르면 관리자 화면">📱 이 기기에 저장</button></div><span class="tag" id="verTag">v1.5.2</span></div>
+  <div class="nav-foot"><div class="ez-slot"><button type="button" class="cl-chip ok" id="pwChip" title="저장 상태 — 누르면 관리자 화면">📱 이 기기에 저장</button></div><span class="tag" id="verTag">v1.7</span></div>
   <button type="button" id="btnMemo" hidden aria-hidden="true"></button>
 </aside>
 
@@ -1166,6 +1232,10 @@ section[data-page=cal]:has(.wk) .wk{flex:1 1 0;height:auto;min-height:0}
         </div>
       </section>
     </div>
+    <section class="panel" style="margin-top:16px" id="appwCard" hidden>
+      <div class="panel-h"><h2>🖥 앱처럼 열기 (윈도우)</h2><small>바탕화면 아이콘 → 주소창 없는 창으로</small></div>
+      <div class="panel-b col" id="appwBody"></div>
+    </section>
     <section class="panel" style="margin-top:16px" id="pwCard">
       <div class="panel-h"><h2>📱 이 기기에 저장 (홈 화면판)</h2><small>계정·인터넷 없이 이 기기 안에만</small></div>
       <div class="panel-b col"><div class="cl-info" id="pwInfo"></div>
@@ -1231,7 +1301,7 @@ section[data-page=cal]:has(.wk) .wk{flex:1 1 0;height:auto;min-height:0}
 <button type="button" class="mm-b" data-act="undo" title="표 모양 되돌리기">↶</button><button type="button" class="mm-b" data-act="redo" title="다시 하기">↷</button><button type="button" class="mm-b" data-act="print" title="인쇄·PDF — 이 노트 전체 · 지금 표만">🖨</button><button type="button" class="mm-b" data-act="tdocx" title="지금 표를 워드 파일(.docx)로 내려받기 — 제목행·칸 색·정렬·굵게 그대로">⬇ 워드</button>
 </div></div>
 <div class="mm-tw" data-view="map"><div class="mm-tb">
-<button type="button" class="mm-b" data-m="add" title="새 상자 (빈 곳 더블클릭도 돼)">＋ 상자</button><button type="button" class="mm-b" data-m="text" title="상자 없이 글씨만 쓰기 (제목·메모용)"><b>T</b> 글씨</button><button type="button" class="mm-b" data-m="group" title="고른 상자들을 점선 상자로 묶기 (안 고르면 빈 점선 상자)">⬚ 묶음</button><button type="button" class="mm-b" data-m="img" title="그림 넣기 — 캡처한 그림은 개념도에서 Ctrl/⌘+V 로 바로 붙여 넣어 · 이 버튼은 그림 파일 고르기 · 그림 파일을 끌어다 놓아도 돼">🖼 그림</button><button type="button" class="mm-b" data-m="link" title="연결 모드: 상자 두 개를 차례로 누르면 화살표로 이어줘">🔗 연결</button>
+<button type="button" class="mm-b" data-m="add" title="새 상자 (빈 곳 더블클릭도 돼)">＋ 상자</button><button type="button" class="mm-b" data-m="text" title="상자 없이 글씨만 쓰기 (제목·메모용)"><b>T</b> 글씨</button><button type="button" class="mm-b" data-m="group" title="고른 상자들을 점선 상자로 묶기 (안 고르면 빈 점선 상자)">⬚ 묶음</button><button type="button" class="mm-b" data-m="img" title="그림 넣기 — 캡처한 그림은 개념도에서 Ctrl/⌘+V 로 바로 붙여 넣어 · 이 버튼은 그림 파일 고르기 · 그림 파일을 끌어다 놓아도 돼">🖼 그림</button><button type="button" class="mm-b" data-m="graph" title="그래프 그리기 — 축·곡선·점·글자를 마우스나 손가락·펜으로 그려서 그림으로 넣기 · 넣은 그래프는 더블클릭하면 다시 고칠 수 있어">📈 그래프</button><button type="button" class="mm-b" data-m="link" title="연결 모드: 상자 두 개를 차례로 누르면 화살표로 이어줘">🔗 연결</button>
 <span class="sep"></span>
 <button type="button" class="mm-b" data-act="ref" title="고른 상자에 조문 붙이기 (고른 상자가 없으면 새 상자) — 번호·제목으로 찾을 수도 있어">📍 조문</button><button type="button" class="mm-b" data-act="deleg" title="조문을 고르면 법 → 시행령 → 시행규칙 상자와 화살표를 자동으로 그려">🌳 위임 구조</button><button type="button" class="mm-b" data-act="grab" title="왼쪽 조문에서 끌어 고른 글로 상자 만들기">📌 선택 글</button><button type="button" class="mm-b" data-act="toTbl" title="이 개념도를 그림으로 표 칸에 넣기 (개념도를 고치면 그림도 같이 바뀌어)">📋 표에 넣기</button><button type="button" class="mm-b" data-act="copyImg" title="이 개념도를 그림으로 복사 — 파워포인트·워드·한글에서 Ctrl/⌘+V">📎 그림 복사</button><button type="button" class="mm-b" data-act="print" title="인쇄·PDF — 이 노트 전체 · 지금 개념도만">🖨</button>
 <span class="sep"></span>
@@ -1250,18 +1320,18 @@ section[data-page=cal]:has(.wk) .wk{flex:1 1 0;height:auto;min-height:0}
 </div></div>
 <div id="mmDoc" class="mm-doc"></div>
 <div class="mm-hint" data-hv="tbl" title="누르면 도움말 펼치기·접기"><b>표</b>: 칸을 눌러 바로 입력 · <b>Tab</b> 다음 칸(마지막 칸에서 누르면 새 행) · <b>Ctrl+Enter</b> 아래에 행 넣기 · 칸에서 <b>오른쪽 클릭</b> = 행·열 메뉴 · 열 머리 오른쪽 끝을 끌면 너비 조절 · 엑셀에서 여러 칸을 복사해 붙이면 칸에 나눠 들어가 · <b>Shift+클릭</b>·칸 위로 끌기 = 여러 칸 고르기 → <b>Ctrl+C</b> 엑셀로 복사 · <b>Delete</b> 비우기 · 행 번호를 <b>끌면</b> 행 옮기기 · <b>▦ 칸 색</b> · 정렬 버튼 · <b>🧭 개념도 그림</b> = 그린 개념도를 그림으로 넣기 · <b>🔗 링크</b>(또는 <b>[[</b>) = 다른 노트로 가는 링크 · <b>Ctrl+Z</b> 되돌리기 · <b>🖨</b> 인쇄·PDF</div>
-<div class="mm-hint" data-hv="map" title="누르면 도움말 펼치기·접기"><b>개념도</b>: 빈 곳 <b>더블클릭</b> = 새 상자, 상자 더블클릭 = 글 고치기, 화살표 더블클릭 = 설명 · 상자 상하좌우 <b>●</b>: 누르면 그 방향으로 새 상자, 끌어서 다른 상자에 놓으면 연결 · 상자·화살표를 <b>고르면 그 위에 도구</b>(모양·테두리·글자·색 / 선·끝·길) · <b>⬚ 묶음</b> · <b>T 글씨</b> · <b>Ctrl+V</b> = 캡처한 그림 붙여넣기 · <b>Ctrl+C·X·V</b> = 상자 복사·붙여넣기 · 여러 개 고르면 맞춤·같은 간격 · 문서 보기에서 <b>Ctrl+휠</b> = 확대·축소 · <b>🗂 모아 보기</b> · <b>📎 그림 복사</b> = 파워포인트·워드에 붙여넣기</div>
+<div class="mm-hint" data-hv="map" title="누르면 도움말 펼치기·접기"><b>개념도</b>: 빈 곳 <b>더블클릭</b> = 새 상자, 상자 더블클릭 = 글 고치기, 화살표 더블클릭 = 설명 · 상자 상하좌우 <b>●</b>: 누르면 그 방향으로 새 상자, 끌어서 다른 상자에 놓으면 연결 · 상자·화살표를 <b>고르면 그 위에 도구</b>(모양·테두리·글자·색 / 선·끝·길) · <b>⬚ 묶음</b> · <b>T 글씨</b> · <b>📈 그래프</b> = 축·곡선·점·글자를 직접 그려 넣기(더블클릭 = 다시 고치기) · <b>Ctrl+V</b> = 캡처한 그림 붙여넣기 · <b>Ctrl+C·X·V</b> = 상자 복사·붙여넣기 · 여러 개 고르면 맞춤·같은 간격 · 문서 보기에서 <b>Ctrl+휠</b> = 확대·축소 · <b>🗂 모아 보기</b> · <b>📎 그림 복사</b> = 파워포인트·워드에 붙여넣기</div>
 <div class="mm-hint" data-hv="txt" title="누르면 도움말 펼치기·접기"><b>글 블록</b>: 바로 써. <b>제목·소제목·목록</b>으로 구조를 잡고, 글자를 골라 굵게·🖍 형광펜·글자색·크게/작게 · <b>💡 강조 상자</b> = 암기·주의·핵심·의문·결론(상자 왼쪽 아이콘을 눌러 종류 바꾸기) · <b>🔗 링크</b>(또는 <b>[[</b>) = 다른 노트로 가는 링크 · <b>Tab</b> = 들여쓰기 · <b>Ctrl+Z</b> = 되돌리기 · <b>📄 노트 양식</b> = <b>＋ 새 노트</b>를 누르면 기본 양식이 깔려 나와. 옆 <b>▾</b> 에서 📝 회의록 · 📋 업무 정리 · ⚖ 비교 정리 · 🧩 검토 메모를 고르거나 지금 노트를 내 양식으로 저장 · 안 쓴 빈 블록은 노트 <b>⋯ → 🧹 빈 블록 지우기</b></div>
-<div class="mm-hint" data-hv="none">이 노트는 비어 있어 — 가운데 <b>＋ 표 · ＋ 개념도 · ＋ 글 · ＋ 강조 상자</b> 로 블록을 넣거나 <b>📄 양식 ▾</b> 으로 한꺼번에 깔아 줘.</div>
+<div class="mm-hint" data-hv="none">이 노트는 비어 있어 — 가운데 <b>＋ 표 · ＋ 개념도 · ＋ 그래프 · ＋ 글 · ＋ 강조 상자</b> 로 블록을 넣거나 <b>📄 양식 ▾</b> 으로 한꺼번에 깔아 줘.</div>
 </div>
 </div>
 <div class="mm-ft"><span id="mmStat">자동 저장</span><button type="button" class="fo" id="mmFold"></button><span id="mmCnt"></span></div>
 <input type="file" id="mmFile" accept=".json,application/json" style="display:none"><input type="file" id="mmImgFile" accept="image/*" multiple style="display:none"><input type="file" id="mmAttFile" multiple style="display:none">
-<div id="mmHold"><div id="mmTblBox"></div><div id="mmMap" tabindex="0"><svg id="mmSvg" xmlns="http://www.w3.org/2000/svg"></svg><div class="mm-tb mm-ctx" id="mmCtx"><span class="ctl" id="mmCtxL"></span><span class="cg" data-ctx="node"><button type="button" class="mm-b" data-shape="r" title="네모">▭</button><button type="button" class="mm-b" data-shape="o" title="둥근 네모">▢</button><button type="button" class="mm-b" data-shape="e" title="타원">◯</button><button type="button" class="mm-b" data-shape="d" title="마름모">◇</button></span><span class="cg" data-ctx="node img"><span class="lb">테두리</span><button type="button" class="mm-b" data-bd="s" title="테두리: 실선">━</button><button type="button" class="mm-b" data-bd="d" title="테두리: 점선">┅</button><button type="button" class="mm-b" data-bd="n" title="테두리 없음 (글씨만 보이게)">없음</button></span><span class="cg" data-ctx="node"><span class="lb">글자</span><button type="button" class="mm-b" data-fs="l" title="글자 크게 (굵게)"><b style="font-size:14px">가</b></button><button type="button" class="mm-b" data-fs="m" title="글자 보통">가</button><button type="button" class="mm-b" data-fs="s" title="글자 작게"><span style="font-size:10.5px">가</span></button></span><span class="cg" data-ctx="node"><span id="mmSw"></span></span><span class="cg" data-ctx="node"><button type="button" class="mm-b" data-align="l" title="글 왼쪽 정렬"><svg width="15" height="12" viewBox="0 0 15 12" style="vertical-align:-1px"><path d="M1 1.5h13M1 6h8M1 10.5h11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-align="c" title="글 가운데 정렬"><svg width="15" height="12" viewBox="0 0 15 12" style="vertical-align:-1px"><path d="M1 1.5h13M3.5 6h8M2 10.5h11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-align="r" title="글 오른쪽 정렬"><svg width="15" height="12" viewBox="0 0 15 12" style="vertical-align:-1px"><path d="M1 1.5h13M6 6h8M3 10.5h11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button></span><span class="cg" data-ctx="edge"><span class="lb">선</span><button type="button" class="mm-b" data-line="s" title="화살표 선: 실선">━</button><button type="button" class="mm-b" data-line="d" title="화살표 선: 점선">┅</button></span><span class="cg" data-ctx="edge"><span class="lb">끝</span><button type="button" class="mm-b" data-arrow=">" title="끝: 한쪽 화살표">→</button><button type="button" class="mm-b" data-arrow="<>" title="끝: 양쪽 화살표">↔</button><button type="button" class="mm-b" data-arrow="-" title="끝: 화살표 없이 선만">—</button></span><span class="cg" data-ctx="edge"><span class="lb">길</span><button type="button" class="mm-b" data-route="o" title="길: 순서도처럼 꺾어서">┗ 꺾은선</button><button type="button" class="mm-b" data-route="s" title="길: 곧게">╱ 직선</button></span><span class="cg" data-ctx="edge"><span class="lb">색</span><span id="mmEsw"></span></span><span class="cg" data-ctx="edge"><button type="button" class="mm-b" data-m="elab" title="화살표에 설명 달기 (더블클릭도 돼)">✎ 설명</button><button type="button" class="mm-b" data-m="erev" title="화살표 방향 바꾸기">⇄ 방향</button></span><span class="cg" data-ctx="img"><button type="button" class="mm-b" data-m="ibig" title="그림 크게 보기 (더블클릭도 돼)">🔍 크게 보기</button></span><span class="cg" data-ctx="multi"><span class="lb">맞춤</span><button type="button" class="mm-b" data-m="al_l" title="왼쪽 끝 맞춤"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M2 1v12M2 4h10M2 10h6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-m="al_c" title="가로 가운데 맞춤"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M8 1v12M3 4h10M5 10h6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-m="al_r" title="오른쪽 끝 맞춤"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M14 1v12M4 4h10M8 10h6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-m="al_t" title="위 끝 맞춤"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M1 2h14M4 2v10M11 2v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-m="al_m" title="세로 가운데 맞춤"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M1 7h14M4 2v10M11 4v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-m="al_b" title="아래 끝 맞춤"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M1 12h14M4 2v10M11 6v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-m="ds_h" title="가로 같은 간격 (3개 이상)"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M2 3v8M8 3v8M14 3v8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-m="ds_v" title="세로 같은 간격 (3개 이상)"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M3 2h10M3 7h10M3 12h10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button></span><span class="cg" data-ctx="node img edge"><button type="button" class="mm-b" data-m="del" title="지우기 (Delete)">🗑</button></span></div><div class="mm-empty" id="mmEmpty">빈 곳을 <b>더블클릭</b>하면 상자가 생겨.<br>상자를 누르면 나오는 <b>●</b> 를 끌어 다른 상자에 놓으면 화살표로 이어져.<br>캡처한 그림은 <b>Ctrl/⌘+V</b> 로 붙여 넣어.</div></div></div>
+<div id="mmHold"><div id="mmTblBox"></div><div id="mmMap" tabindex="0"><svg id="mmSvg" xmlns="http://www.w3.org/2000/svg"></svg><div class="mm-tb mm-ctx" id="mmCtx"><span class="ctl" id="mmCtxL"></span><span class="cg" data-ctx="node"><button type="button" class="mm-b" data-shape="r" title="네모">▭</button><button type="button" class="mm-b" data-shape="o" title="둥근 네모">▢</button><button type="button" class="mm-b" data-shape="e" title="타원">◯</button><button type="button" class="mm-b" data-shape="d" title="마름모">◇</button></span><span class="cg" data-ctx="node img"><span class="lb">테두리</span><button type="button" class="mm-b" data-bd="s" title="테두리: 실선">━</button><button type="button" class="mm-b" data-bd="d" title="테두리: 점선">┅</button><button type="button" class="mm-b" data-bd="n" title="테두리 없음 (글씨만 보이게)">없음</button></span><span class="cg" data-ctx="node"><span class="lb">글자</span><button type="button" class="mm-b" data-fs="l" title="글자 크게 (굵게)"><b style="font-size:14px">가</b></button><button type="button" class="mm-b" data-fs="m" title="글자 보통">가</button><button type="button" class="mm-b" data-fs="s" title="글자 작게"><span style="font-size:10.5px">가</span></button></span><span class="cg" data-ctx="node"><span id="mmSw"></span></span><span class="cg" data-ctx="node"><button type="button" class="mm-b" data-align="l" title="글 왼쪽 정렬"><svg width="15" height="12" viewBox="0 0 15 12" style="vertical-align:-1px"><path d="M1 1.5h13M1 6h8M1 10.5h11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-align="c" title="글 가운데 정렬"><svg width="15" height="12" viewBox="0 0 15 12" style="vertical-align:-1px"><path d="M1 1.5h13M3.5 6h8M2 10.5h11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-align="r" title="글 오른쪽 정렬"><svg width="15" height="12" viewBox="0 0 15 12" style="vertical-align:-1px"><path d="M1 1.5h13M6 6h8M3 10.5h11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button></span><span class="cg" data-ctx="edge"><span class="lb">선</span><button type="button" class="mm-b" data-line="s" title="화살표 선: 실선">━</button><button type="button" class="mm-b" data-line="d" title="화살표 선: 점선">┅</button></span><span class="cg" data-ctx="edge"><span class="lb">끝</span><button type="button" class="mm-b" data-arrow=">" title="끝: 한쪽 화살표">→</button><button type="button" class="mm-b" data-arrow="<>" title="끝: 양쪽 화살표">↔</button><button type="button" class="mm-b" data-arrow="-" title="끝: 화살표 없이 선만">—</button></span><span class="cg" data-ctx="edge"><span class="lb">길</span><button type="button" class="mm-b" data-route="o" title="길: 순서도처럼 꺾어서">┗ 꺾은선</button><button type="button" class="mm-b" data-route="s" title="길: 곧게">╱ 직선</button></span><span class="cg" data-ctx="edge"><span class="lb">색</span><span id="mmEsw"></span></span><span class="cg" data-ctx="edge"><button type="button" class="mm-b" data-m="elab" title="화살표에 설명 달기 (더블클릭도 돼)">✎ 설명</button><button type="button" class="mm-b" data-m="erev" title="화살표 방향 바꾸기">⇄ 방향</button></span><span class="cg" data-ctx="img"><button type="button" class="mm-b" data-m="gedit" title="그래프 다시 고치기 (더블클릭도 돼)" style="display:none">✎ 그래프 고치기</button><button type="button" class="mm-b" data-m="ibig" title="그림 크게 보기 (더블클릭도 돼)">🔍 크게 보기</button></span><span class="cg" data-ctx="multi"><span class="lb">맞춤</span><button type="button" class="mm-b" data-m="al_l" title="왼쪽 끝 맞춤"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M2 1v12M2 4h10M2 10h6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-m="al_c" title="가로 가운데 맞춤"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M8 1v12M3 4h10M5 10h6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-m="al_r" title="오른쪽 끝 맞춤"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M14 1v12M4 4h10M8 10h6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-m="al_t" title="위 끝 맞춤"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M1 2h14M4 2v10M11 2v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-m="al_m" title="세로 가운데 맞춤"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M1 7h14M4 2v10M11 4v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-m="al_b" title="아래 끝 맞춤"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M1 12h14M4 2v10M11 6v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-m="ds_h" title="가로 같은 간격 (3개 이상)"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M2 3v8M8 3v8M14 3v8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="mm-b" data-m="ds_v" title="세로 같은 간격 (3개 이상)"><svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:-2px"><path d="M3 2h10M3 7h10M3 12h10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button></span><span class="cg" data-ctx="node img edge"><button type="button" class="mm-b" data-m="del" title="지우기 (Delete)">🗑</button></span></div><div class="mm-empty" id="mmEmpty">빈 곳을 <b>더블클릭</b>하면 상자가 생겨.<br>상자를 누르면 나오는 <b>●</b> 를 끌어 다른 상자에 놓으면 화살표로 이어져.<br>캡처한 그림은 <b>Ctrl/⌘+V</b> 로 붙여 넣어.</div></div></div>
 </aside>
 <div class="mm-pop" id="mmPop"></div><div class="mm-sb" id="mmSel"></div><div id="mmPrint"></div>
 <!-- ================= 본문 끝 영역 =================
-     ① 내장 글꼴 EZGothic ② EZFS 저장 모듈(공통 — 고치지 말고 새 판으로 통째로 바꾼다) ③ HTML로 저장 데이터 칸(평소엔 null)
+     ① 내장 글꼴(윈도우용 Pretendard + EZGothic 보충 — 맥은 Apple SD Gothic Neo 를 먼저 씀) ② EZFS 저장 모듈(공통 — 고치지 말고 새 판으로 통째로 바꾼다) ③ HTML로 저장 데이터 칸(평소엔 null)
      ④ 메모 스크립트(DOMContentLoaded 에 화면을 만든다) ⑤ 앱 스크립트 — 맨 위에서 프로그램 원본을 떠 두므로 늘 본문의 마지막 요소 -->
 
 
@@ -1271,6 +1341,255 @@ document.addEventListener('DOMContentLoaded',function(){
 
 (function(){
 'use strict';
+// ───────── 그래프 그리는 판(GPad): 메모에 붙이는 손그림. 그림 하나를 글자 한 줄로 적는다
+//   "1" + 모눈(0·1) + ";" + 그린 것들(";"로 이음). 그린 것 = 종류 색 굵기 꾸밈 ":" 점들(36진수 두 글자씩 x y) [ "," 글자 ]
+//   종류 p 펜 · l 직선 · q 곡선(가운데 점을 지남) · a 축 · r 네모 · e 동그라미 · d 점 · t 글자,  꾸밈 1 점선 · 2 화살표 · 8 색칠
+const GPad=(()=>{
+const W=1200,H=900,MAXL=24000,MAXI=300,MAXP=400,MAXT=80;
+const LW=[0,4,6,9],FS=[0,34,46,62],DR=[0,8,11,15],NP={l:2,q:3,a:2,r:2,e:2,d:1,t:1};
+const PAL=['#17150f','#c62828','#1456c8','#1a7f3c','#c25e00'],CN=['검정','빨강','파랑','초록','주황'];
+const FONT="Apple SD Gothic Neo,Malgun Gothic,Noto Sans KR,sans-serif";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cl=(n,a,b)=>Math.max(a,Math.min(b,n)),r1=n=>Math.round(n*10)/10;
+const b36=n=>{n=cl(Math.round(n),0,1295);return (n<36?'0':'')+n.toString(36);};
+const dec=s=>{const a=[];for(let i=0;i<s.length;i+=4)a.push([parseInt(s.slice(i,i+2),36),parseInt(s.slice(i+2,i+4),36)]);return a;};
+const enc=a=>a.map(p=>b36(p[0])+b36(p[1])).join('');
+const tesc=t=>t.replace(/%/g,'%25').replace(/;/g,'%3B'),tun=t=>t.replace(/%3B/g,';').replace(/%25/g,'%');
+const tfix=t=>String(t==null?'':t).replace(/[\u0000-\u001f\u007f\u2028\u2029]/g,' ').replace(/\s+/g,' ').trim().slice(0,MAXT);
+
+function parse(d){                                                  // 꼴이 맞지 않으면 null
+  if(typeof d!=='string'||d.length>MAXL||!/^1[01](;|$)/.test(d))return null;
+  const a=d.split(';'),o={g:+d[1],it:[]};if(a.length-1>MAXI)return null;
+  for(let i=1;i<a.length;i++){const m=/^([plqaredt])([0-4])([1-3])([0-9a-f]):((?:[0-9a-z]{4})+)(?:,([^]*))?$/.exec(a[i]);if(!m)return null;
+    const k=m[1],p=dec(m[5]);if(p.some(q=>!(q[0]<=W&&q[1]<=H)))return null;
+    if(k==='p'?(p.length<2||p.length>MAXP):p.length!==NP[k])return null;
+    const x={k,c:+m[2],w:+m[3],f:parseInt(m[4],16),p};
+    if(k==='t'){if(m[6]==null)return null;x.t=tfix(tun(m[6]));if(!x.t)return null;}else if(m[6]!=null)return null;
+    o.it.push(x);}
+  return o;}
+const fmt=o=>'1'+(o.g?1:0)+o.it.map(x=>';'+x.k+x.c+x.w+x.f.toString(16)+':'+enc(x.p)+(x.k==='t'?','+tesc(x.t):'')).join('');
+const clean=d=>{const o=parse(d);return o&&o.it.length?fmt(o):'';};       // 빈 그림은 ''
+
+// ── 그리기(SVG 글자 만들기). pal 이 있으면 색을 글자로 박고(그림 파일용), 없으면 화면의 색 이름표를 쓴다
+const ink=(c,pal,st,fi)=>pal?' stroke="'+(st?pal[c]:'none')+'" fill="'+(fi?pal[c]:'none')+'"':' class="'+(st?'gps'+c:'gpsn')+' '+(fi?'gpf'+c:'gpfn')+'"';
+function pathPen(p){if(p.length<3)return 'M'+p[0][0]+' '+p[0][1]+'L'+r1(p[1][0])+' '+r1(p[1][1]);
+  let s='M'+p[0][0]+' '+p[0][1];
+  for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;
+    s+='C'+r1(b[0]+(c[0]-a[0])/6)+' '+r1(b[1]+(c[1]-a[1])/6)+' '+r1(c[0]-(e[0]-b[0])/6)+' '+r1(c[1]-(e[1]-b[1])/6)+' '+r1(c[0])+' '+r1(c[1]);}
+  return s;}
+const qc=p=>[2*p[1][0]-(p[0][0]+p[2][0])/2,2*p[1][1]-(p[0][1]+p[2][1])/2];
+const unit=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);return l?[dx/l,dy/l]:[0,0];};
+function tseg(t){const a=[];let i=0,cur='';const push=(s,m)=>{if(s)a.push([s,m]);};     // X_A 아래첨자, U^B 위첨자, _{AB} 여러 글자
+  while(i<t.length){const ch=t[i];
+    if((ch==='_'||ch==='^')&&i+1<t.length&&t[i+1]!==' '){push(cur,0);cur='';let s;
+      if(t[i+1]==='{'){const j=t.indexOf('}',i+2);if(j<0){s=t.slice(i+2);i=t.length;}else{s=t.slice(i+2,j);i=j+1;}}
+      else{s=String.fromCodePoint(t.codePointAt(i+1));i+=1+s.length;while(i<t.length&&/[\u0300-\u036f]/.test(t[i]))s+=t[i++];}
+      push(s,ch==='_'?1:-1);}
+    else{cur+=ch;i++;}}
+  push(cur,0);return a;}
+function twid(x){const fs=FS[x.w];let w=0;for(const [t,m] of tseg(x.t))for(const ch of t){const c=ch.codePointAt(0);w+=(c>=0x300&&c<0x370?0:c>=0x1100?1:ch===' '?.3:.62)*fs*(m?.66:1);}return w;}
+function textSvg(x,pal){const fs=FS[x.w];let sh=0,s='<text x="'+x.p[0][0]+'" y="'+x.p[0][1]+'" dy="'+r1(fs*.35)+'" font-size="'+fs+'" font-weight="600"'+(pal?' font-family="'+FONT+'"':'')+ink(x.c,pal,0,1)+'>';
+  for(const [t,m] of tseg(x.t)){const want=m>0?fs*.26:m<0?-fs*.4:0;s+='<tspan'+(want-sh?' dy="'+r1(want-sh)+'"':'')+(m?' font-size="'+r1(fs*.66)+'"':'')+'>'+esc(t)+'</tspan>';sh=want;}
+  return s+'</text>';}
+function geo(x){const p=x.p,lw=LW[x.w],L=lw*3+12,back=(t,u)=>[t[0]-u[0]*L*.7,t[1]-u[1]*L*.7];      // 선의 길과 화살촉 자리
+  if(x.k==='p'){const n=p.length,u=unit(p[n-2],p[n-1]);return x.f&2?{d:pathPen(p.slice(0,-1).concat([back(p[n-1],u)])),h:[[p[n-1],u]]}:{d:pathPen(p),h:[]};}
+  if(x.k==='l'){const u=unit(p[0],p[1]),e=x.f&2?back(p[1],u):p[1];return {d:'M'+p[0][0]+' '+p[0][1]+'L'+r1(e[0])+' '+r1(e[1]),h:x.f&2?[[p[1],u]]:[]};}
+  if(x.k==='q'){const c=qc(p),u=unit(c,p[2]),e=x.f&2?back(p[2],u):p[2];return {d:'M'+p[0][0]+' '+p[0][1]+'Q'+r1(c[0])+' '+r1(c[1])+' '+r1(e[0])+' '+r1(e[1]),h:x.f&2?[[p[2],u]]:[]};}
+  const x0=Math.min(p[0][0],p[1][0]),x1=Math.max(p[0][0],p[1][0]),y0=Math.min(p[0][1],p[1][1]),y1=Math.max(p[0][1],p[1][1]);
+  if(x.k==='a')return {d:'M'+x0+' '+r1(y0+L*.7)+'L'+x0+' '+y1+'L'+r1(x1-L*.7)+' '+y1,h:[[[x0,y0],[0,-1]],[[x1,y1],[1,0]]]};
+  return {x0,y0,x1,y1};}
+function shape(x,pal){const lw=LW[x.w],p=x.p,L=lw*3+12,G=x.k==='d'||x.k==='t'?null:geo(x);
+  const base=' stroke-width="'+lw+'" stroke-linecap="round" stroke-linejoin="round"'+(x.f&1?' stroke-dasharray="'+lw*3+' '+r1(lw*2.6)+'"':'');
+  const head=([t,u])=>{const n=[-u[1],u[0]],b=[t[0]-u[0]*L,t[1]-u[1]*L];return '<path d="M'+r1(t[0])+' '+r1(t[1])+'L'+r1(b[0]+n[0]*L*.42)+' '+r1(b[1]+n[1]*L*.42)+'L'+r1(b[0]-n[0]*L*.42)+' '+r1(b[1]-n[1]*L*.42)+'Z"'+ink(x.c,pal,0,1)+'/>';};
+  if(x.k==='d')return '<circle cx="'+p[0][0]+'" cy="'+p[0][1]+'" r="'+DR[x.w]+'"'+ink(x.c,pal,0,1)+'/>';
+  if(x.k==='t')return textSvg(x,pal);
+  if(G.d)return '<path d="'+G.d+'"'+ink(x.c,pal,1,0)+base+'/>'+G.h.map(head).join('');
+  const st=ink(x.c,pal,1,x.f&8)+(x.f&8?' fill-opacity=".16"':'')+base;
+  return x.k==='r'?'<rect x="'+G.x0+'" y="'+G.y0+'" width="'+(G.x1-G.x0)+'" height="'+(G.y1-G.y0)+'" rx="3"'+st+'/>'
+    :'<ellipse cx="'+(G.x0+G.x1)/2+'" cy="'+(G.y0+G.y1)/2+'" rx="'+(G.x1-G.x0)/2+'" ry="'+(G.y1-G.y0)/2+'"'+st+'/>';}
+function box(x){const p=x.p;let b=[1e9,1e9,-1e9,-1e9];const add=(a,c)=>{b=[Math.min(b[0],a),Math.min(b[1],c),Math.max(b[2],a),Math.max(b[3],c)];};
+  if(x.k==='t'){const fs=FS[x.w];add(p[0][0],p[0][1]-fs*.78);add(p[0][0]+twid(x),p[0][1]+fs*.62);return b;}
+  if(x.k==='d'){const r=DR[x.w];add(p[0][0]-r,p[0][1]-r);add(p[0][0]+r,p[0][1]+r);return b;}
+  for(const q of p)add(q[0],q[1]);const m=LW[x.w]/2+(x.f&2||x.k==='a'?LW[x.w]*1.3+5:0);return [b[0]-m,b[1]-m,b[2]+m,b[3]+m];}
+const grid=(o,pal)=>{if(!o.g)return '';let s='';for(let i=100;i<W;i+=100)s+='M'+i+' 0V'+H;for(let i=100;i<H;i+=100)s+='M0 '+i+'H'+W;return '<path d="'+s+'" fill="none" stroke-width="1.5"'+(pal?' stroke="#d9d5c8"':' class="gpg"')+'/>';};
+function svg(d,opt){opt=opt||{};const o=typeof d==='string'?parse(d):d;if(!o)return '';const pal=opt.pal||null;let b=[0,0,W,H];
+  if(opt.crop!==false&&o.it.length&&!o.g){b=[1e9,1e9,-1e9,-1e9];for(const x of o.it){const q=box(x);b=[Math.min(b[0],q[0]),Math.min(b[1],q[1]),Math.max(b[2],q[2]),Math.max(b[3],q[3])];}
+    const gx=Math.max(0,240-(b[2]-b[0]))/2+26,gy=Math.max(0,160-(b[3]-b[1]))/2+26;b=[Math.max(0,b[0]-gx),Math.max(0,b[1]-gy),Math.min(W,b[2]+gx),Math.min(H,b[3]+gy)].map(Math.round);}
+  const w=b[2]-b[0],h=b[3]-b[1],k=opt.k||.5,tx=o.it.filter(x=>x.k==='t').map(x=>x.t.replace(/[_^{}]/g,'')).join(', ').slice(0,200);
+  return '<svg xmlns="http://www.w3.org/2000/svg" class="gpv" viewBox="'+b[0]+' '+b[1]+' '+w+' '+h+'" width="'+Math.round(w*k)+'" height="'+Math.round(h*k)+'" role="img" aria-label="'+esc((opt.label||'손으로 그린 그래프')+(tx?': '+tx:''))+'">'
+    +(pal?'<rect x="'+b[0]+'" y="'+b[1]+'" width="'+w+'" height="'+h+'" fill="#fff"/>':'')+grid(o,pal)+o.it.map(x=>shape(x,pal)).join('')+'</svg>';}
+function png(d,k){return new Promise((res,rej)=>{const s=svg(d,{pal:PAL,k:k||1});if(!s){rej(new Error('empty'));return;}   // 그림 파일(PNG)로. 흰 바탕
+  const m=/ width="(\d+)" height="(\d+)"/.exec(s),im=new Image();
+  im.onload=()=>{try{const c=document.createElement('canvas');c.width=+m[1];c.height=+m[2];const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/png'));}catch(e){rej(e);}};
+  im.onerror=()=>rej(new Error('image'));im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);});}
+
+// ── 그리는 창
+const TOOLS=[['p','펜','<path d="M3 17c3-9 5 4 8-4s5 1 10-7"/>','손가락이나 펜으로 그려요. 톡 누르면 점이 찍혀요'],
+ ['l','직선','<path d="M5 19 19 5"/>','누른 채로 끌어서 그어요. 가로·세로에 가까우면 반듯하게 맞춰져요'],
+ ['q','곡선','<path d="M4 4c1 10 6 15 16 16"/>','끌어서 긋고, 가운데 동그라미를 잡아 휘어요'],
+ ['a','축','<path d="M6 3v15h15M3.5 6 6 3l2.5 3M18 15.5l3 2.5-3 2.5"/>','왼쪽 위에서 오른쪽 아래로 끌면 세로축과 가로축이 생겨요'],
+ ['r','네모','<rect x="4" y="6" width="16" height="12" rx="1"/>','누른 채로 끌어서 그려요'],
+ ['e','원','<ellipse cx="12" cy="12" rx="8.5" ry="7"/>','누른 채로 끌어서 그려요'],
+ ['d','점','<circle cx="12" cy="12" r="4" fill="currentColor"/>','점을 찍을 곳을 눌러요'],
+ ['t','글자','<path d="M5 6h14M12 6v13"/>','글자를 넣을 곳을 눌러요. X_A 는 아래첨자, U^B 는 위첨자가 돼요'],
+ ['m','옮기기','<path d="M12 3v18M3 12h18M9.5 5.5 12 3l2.5 2.5M9.5 18.5 12 21l2.5-2.5M5.5 9.5 3 12l2.5 2.5M18.5 9.5 21 12l-2.5 2.5"/>','옮길 것을 눌러 끌어요. 동그라미를 잡으면 길이·크기가, 색·굵기를 누르면 모양이 바뀌어요'],
+ ['x','지우개','<path d="M9 20h11M4.5 14.5l8-8 5.5 5.5-8 8H7z"/>','지울 것을 누르거나 문질러요']];
+const SYM=['′','\u0304','Δ','∂','Σ','α','β','λ','π','θ','ε','≥','≤','≠','≈','×','÷','±','→','∞','Ⓐ','Ⓑ'];
+const TPL=[['a1','축 하나',[['a',[170,110],[1080,760]]]],['a2','축 둘',[['a',[90,160],[540,740]],['a',[690,160],[1140,740]]]],['bx','상자',[['r',[200,150],[1000,750]]]],['ba','상자와 축',[['r',[60,200],[560,700]],['a',[700,180],[1140,700]]]]];
+let E=null,penAt=0;
+const q=(s,r)=>(r||E.dlg).querySelector(s),qa=(s,r)=>[...(r||E.dlg).querySelectorAll(s)];
+function make(){const b=(g,t,c,x)=>'<button type="button" class="gp-b'+(c?' '+c:'')+'" data-g="'+g+'"'+(x||'')+'>'+t+'</button>',D=document.createElement('dialog');D.className='gp';D.setAttribute('aria-label','그래프 그리기');
+  D.innerHTML='<div class="gp-top">'+b('quit','그만두기')+'<strong class="gp-h">그래프 그리기</strong>'+b('undo','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 3.5 9.5 8 14M4 9.5h10a6 6 0 0 1 0 12h-3"/></svg>','gp-ic',' aria-label="되돌리기"')+b('redo','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l4.5 4.5L16 14M20 9.5H10a6 6 0 0 0 0 12h3"/></svg>','gp-ic',' aria-label="다시 하기"')+b('done','넣기','gp-go')+'</div>'
+   +'<div class="gp-ask" hidden><span>그리던 것을 버릴까요?</span>'+b('quit2','버리기')+b('stay','계속 그리기','gp-go')+'</div>'
+   +'<div class="gp-tx" hidden><div class="gp-txr"><input class="gp-ti" type="text" maxlength="'+MAXT+'" placeholder="예: X_A, U^B, 효용가능곡선" aria-label="그래프에 넣을 글자" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">'+b('tok','넣기','gp-go')+b('tno','닫기')+'</div>'
+   +'<div class="gp-sy" role="group" aria-label="기호 넣기"><button type="button" data-ins="_">아래첨자 _</button><button type="button" data-ins="^">위첨자 ^</button>'+SYM.map(s=>'<button type="button" data-ins="'+s+'"'+(s==='\u0304'?' aria-label="윗줄">x\u0304':'>'+s)+'</button>').join('')+'</div></div>'
+   +'<div class="gp-stage"><div class="gp-paper"><svg class="gp-svg" viewBox="0 0 '+W+' '+H+'" role="application" aria-label="그리는 종이"></svg><div class="gp-fl" hidden>'+b('sdel','지우기')+b('sedit','글 고치기')+'</div></div>'
+   +'<div class="gp-menu" hidden>'+TPL.map(t=>b('ins',t[1],'',' data-v="'+t[0]+'"')).join('')+b('grid','모눈','',' aria-pressed="false"')+b('tplx','닫기')+'</div></div>'
+   +'<p class="gp-say" role="status" aria-live="polite"></p>'
+   +'<div class="gp-tools" role="toolbar" aria-label="도구">'+TOOLS.map(t=>'<button type="button" data-t="'+t[0]+'" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">'+t[2]+'</svg><span>'+t[1]+'</span></button>').join('')+'</div>'
+   +'<div class="gp-opts">'
+   +'<span class="gp-grp" role="group" aria-label="색">'+CN.map((n,i)=>'<button type="button" class="gp-c" data-c="'+i+'" aria-label="'+n+'" aria-pressed="false"><i class="gpb'+i+'"></i></button>').join('')+'</span>'
+   +'<span class="gp-grp" role="group" aria-label="굵기">'+['가늘게','보통','굵게'].map((n,i)=>'<button type="button" class="gp-w" data-w="'+(i+1)+'" aria-label="'+n+'" aria-pressed="false"><i style="height:'+(2+i*2)+'px"></i></button>').join('')+'</span>'
+   +'<span class="gp-grp">'+[['1','점선'],['2','화살표'],['8','색칠']].map(f=>'<button type="button" class="gp-b gp-f" data-f="'+f[0]+'" aria-pressed="false">'+f[1]+'</button>').join('')+'</span>'
+   +'<span class="gp-grp">'+b('tpl','틀 넣기','',' aria-expanded="false"')+b('wipe','모두 지우기')+'</span></div>';
+  document.body.appendChild(D);
+  const S=q('.gp-svg',D);
+  E={dlg:D,svg:S,stage:q('.gp-stage',D),paper:q('.gp-paper',D),ti:q('.gp-ti',D),o:{g:0,it:[]},tool:'p',c:0,w:1,f:0,sel:-1,undo:[],redo:[],u:2,ptr:null,tx:null,raf:0};
+  D.addEventListener('cancel',e=>{e.preventDefault();E.tx?txEnd(false):quit();});
+  // 손가락·펜은 뗄 때 바로 누른 것으로 친다: 빠르게 긋고 곧바로 단추를 누르면 브라우저가 click 을 안 보낼 때가 있다. 뒤따라오는 click 은 한 번 버린다
+  let tap=null,ghost=null;const btn=e=>e.target.closest?e.target.closest('button'):null;
+  D.addEventListener('pointerdown',e=>{const b=btn(e);tap=b&&e.pointerType!=='mouse'?{b,x:e.clientX,y:e.clientY,id:e.pointerId}:null;},true);
+  D.addEventListener('pointercancel',()=>{tap=null;},true);
+  D.addEventListener('pointerup',e=>{const s=tap;tap=null;if(!s||s.id!==e.pointerId||Math.hypot(e.clientX-s.x,e.clientY-s.y)>10||btn(e)!==s.b||s.b.disabled)return;ghost={x:e.clientX,y:e.clientY,t:Date.now()};press(s.b);},true);
+  window.addEventListener('mousedown',e=>{const g=ghost;if(g&&Date.now()-g.t<700&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<30)e.preventDefault();},true);   // 뒤따라오는 흉내 mousedown 이 글자 칸의 초점을 뺏지 않게(「글 고치기」를 손가락으로 눌렀을 때)
+  window.addEventListener('click',e=>{const g=ghost;if(!g)return;ghost=null;if(Date.now()-g.t<700&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<30){e.preventDefault();e.stopImmediatePropagation();}},true);
+  D.addEventListener('click',e=>{const b=btn(e);if(b&&!b.disabled)press(b);});
+  D.addEventListener('keydown',e=>{e.stopPropagation();const inp=e.target===E.ti;
+    if(inp){if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();txEnd(true);}return;}
+    if((e.metaKey||e.ctrlKey)&&(e.key==='z'||e.key==='Z')){e.preventDefault();e.shiftKey?redo():undo();}
+    else if((e.metaKey||e.ctrlKey)&&(e.key==='y'||e.key==='Y')){e.preventDefault();redo();}
+    else if((e.key==='Delete'||e.key==='Backspace')&&E.sel>=0){e.preventDefault();act('sdel');}});
+  E.ti.addEventListener('input',()=>{const s=E.tx;if(s)live(shape({k:'t',c:s.c,w:s.w,f:0,p:[s.p],t:tfix(E.ti.value)||' '},null)+(tfix(E.ti.value)?'':mark(s.p)));});
+  q('.gp-sy',D).addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault();});       // 기호를 눌러도 글자 칸이 닫히지 않게
+  S.addEventListener('pointerdown',down);S.addEventListener('pointermove',move);S.addEventListener('pointerup',up);S.addEventListener('pointercancel',e=>{if(E.ptr&&E.ptr.id===e.pointerId){E.ptr=null;paint();}});
+  S.addEventListener('contextmenu',e=>e.preventDefault());
+  if(typeof ResizeObserver==='function')new ResizeObserver(fit).observe(E.stage);window.addEventListener('resize',fit);}
+function fit(){if(!E||!E.dlg.open)return;const r=E.stage.getBoundingClientRect(),w=Math.max(120,Math.min(r.width-10,(r.height-10)*W/H));if(!(r.width>0))return;
+  E.paper.style.width=Math.floor(w)+'px';E.paper.style.height=Math.floor(w*H/W)+'px';const u=W/Math.floor(w);if(Math.abs(u-E.u)>.01||!E.svg.firstChild){E.u=u;paint();}}
+const say=t=>{q('.gp-say').textContent=t||'';};
+const hint=()=>say(TOOLS.find(t=>t[0]===E.tool)[3]);
+function bar(){for(const b of qa('[data-t]'))b.setAttribute('aria-pressed',b.dataset.t===E.tool);
+  const x=E.tool==='m'&&E.sel>=0?E.o.it[E.sel]:null,c=x?x.c:E.c,w=x?x.w:E.w,f=x?x.f:E.f;
+  for(const b of qa('[data-c]'))b.setAttribute('aria-pressed',+b.dataset.c===c);for(const b of qa('[data-w]'))b.setAttribute('aria-pressed',+b.dataset.w===w);
+  for(const b of qa('[data-f]'))b.setAttribute('aria-pressed',!!(f&+b.dataset.f));
+  flo(x);q('[data-g=undo]').disabled=!E.undo.length;q('[data-g=redo]').disabled=!E.redo.length;q('[data-g=grid]').setAttribute('aria-pressed',!!E.o.g);}
+function hits(x,i){const u=E.u,p=x.p,hw=Math.max(LW[x.w],24*u),a=' stroke="#000" stroke-opacity="0" fill="#000" fill-opacity="0"';      // 손가락으로도 잡히게 넓힌 자리
+  if(x.k==='d')return '<circle cx="'+p[0][0]+'" cy="'+p[0][1]+'" r="'+r1(Math.max(DR[x.w],15*u))+'"'+a+' pointer-events="all"/>';
+  if(x.k==='t'){const b=box(x),m=6*u;return '<rect x="'+r1(b[0]-m)+'" y="'+r1(b[1]-m)+'" width="'+r1(b[2]-b[0]+2*m)+'" height="'+r1(b[3]-b[1]+2*m)+'"'+a+' pointer-events="all"/>';}
+  const G=geo(x),pe=' stroke-width="'+r1(hw)+'" pointer-events="'+(x.f&8?'all':'stroke')+'"';
+  if(G.d){const x0=Math.min(p[0][0],p[1][0]),x1=Math.max(p[0][0],p[1][0]),y0=Math.min(p[0][1],p[1][1]),y1=Math.max(p[0][1],p[1][1]);
+    return '<path d="'+(x.k==='a'?'M'+x0+' '+y0+'L'+x0+' '+y1+'L'+x1+' '+y1:geo({k:x.k,w:x.w,f:x.f&~2,p}).d)+'" stroke="#000" stroke-opacity="0" fill="none" stroke-width="'+r1(hw)+'" pointer-events="stroke" stroke-linecap="round" stroke-linejoin="round"/>';}
+  return x.k==='r'?'<rect x="'+G.x0+'" y="'+G.y0+'" width="'+(G.x1-G.x0)+'" height="'+(G.y1-G.y0)+'"'+a+pe+'/>':'<ellipse cx="'+(G.x0+G.x1)/2+'" cy="'+(G.y0+G.y1)/2+'" rx="'+(G.x1-G.x0)/2+'" ry="'+(G.y1-G.y0)/2+'"'+a+pe+'/>';}
+const knob=(p,h,u)=>'<g data-h="'+h+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r1(22*u)+'" fill="#000" fill-opacity="0" pointer-events="all"/><circle class="gp-hd" cx="'+p[0]+'" cy="'+p[1]+'" r="'+r1(8*u)+'" stroke-width="'+r1(2.5*u)+'"/></g>';
+function paint(){if(!E)return;const o=E.o,u=E.u;let s='<rect class="gp-bg" width="'+W+'" height="'+H+'"/>'+grid(o,null);
+  o.it.forEach((x,i)=>{s+='<g data-i="'+i+'">'+shape(x,null)+hits(x,i)+'</g>';});
+  const x=o.it[E.sel];
+  if(x&&E.tool!=='m'){if(x.k==='q')s+=knob(x.p[1],1,u);}
+  else if(x){const b=box(x),m=7*u;s+='<rect class="gp-sb" x="'+r1(b[0]-m)+'" y="'+r1(b[1]-m)+'" width="'+r1(b[2]-b[0]+2*m)+'" height="'+r1(b[3]-b[1]+2*m)+'" rx="'+r1(4*u)+'" stroke-width="'+r1(1.5*u)+'" stroke-dasharray="'+r1(6*u)+' '+r1(4*u)+'"/>';
+    if(NP[x.k]>1)x.p.forEach((p,h)=>{s+=knob(p,h,u);});}
+  E.svg.innerHTML=s+'<g class="gp-live"></g>';bar();}
+function tbox(x,i){const b=box(x);if(x.k!=='t')return b;try{const t=q('[data-i="'+i+'"] text',E.svg)||q('.gp-live text',E.svg),r=t.getBBox();if(r.width>0)return [r.x,r.y,r.x+r.width,r.y+r.height];}catch(e){}return b;}
+function flo(x){const F=q('.gp-fl');if(!x||E.ptr||E.tx){F.hidden=true;return;}q('[data-g=sedit]').hidden=x.k!=='t';F.hidden=false;      // 고른 것 바로 아래(자리가 없으면 위)에 단추를 띄운다
+  const b=tbox(x,E.sel),u=E.u,pw=E.paper.clientWidth,ph=E.paper.clientHeight,w=F.offsetWidth,h=F.offsetHeight;let top=b[3]/u+14;if(top+h>ph-2)top=b[1]/u-14-h;if(top<2)top=Math.max(2,ph-h-2);
+  F.style.left=Math.round(cl((b[0]+b[2])/2/u-w/2,2,Math.max(2,pw-w-2)))+'px';F.style.top=Math.round(top)+'px';}
+const menu=on=>{q('.gp-menu').hidden=!on;q('[data-g=tpl]').setAttribute('aria-expanded',!!on);};
+const live=s=>{const g=q('.gp-live',E.svg);if(g)g.innerHTML=s;};
+const later=()=>{if(!E.raf)E.raf=requestAnimationFrame(()=>{E.raf=0;paint();});};
+const keep=()=>{E.undo.push(fmt(E.o));if(E.undo.length>80)E.undo.shift();E.redo=[];};
+function full(){if(E.o.it.length<=MAXI&&fmt(E.o).length<=MAXL)return false;E.o=parse(E.undo.pop());E.sel=-1;paint();say('그림이 꽉 찼어요. 이 그래프는 넣고, 새 그래프를 하나 더 그려 주세요');return true;}
+function undo(){if(!E.undo.length)return;E.redo.push(fmt(E.o));E.o=parse(E.undo.pop());E.sel=-1;paint();}
+function redo(){if(!E.redo.length)return;E.undo.push(fmt(E.o));E.o=parse(E.redo.pop());E.sel=-1;paint();}
+const P=e=>{const r=E.svg.getBoundingClientRect();return [Math.round(cl((e.clientX-r.left)*W/r.width,0,W)),Math.round(cl((e.clientY-r.top)*H/r.height,0,H))];};
+function rdp(p,eps){if(p.length<3)return p;const k=new Uint8Array(p.length),st=[[0,p.length-1]];k[0]=k[p.length-1]=1;
+  while(st.length){const [a,b]=st.pop(),ax=p[a][0],ay=p[a][1],dx=p[b][0]-ax,dy=p[b][1]-ay,l=Math.hypot(dx,dy);let mx=0,mi=-1;
+    for(let i=a+1;i<b;i++){const d=l?Math.abs((p[i][0]-ax)*dy-(p[i][1]-ay)*dx)/l:Math.hypot(p[i][0]-ax,p[i][1]-ay);if(d>mx){mx=d;mi=i;}}
+    if(mx>eps){k[mi]=1;st.push([a,mi],[mi,b]);}}
+  return p.filter((_,i)=>k[i]);}
+function snapLine(a,b){const dx=Math.abs(b[0]-a[0]),dy=Math.abs(b[1]-a[1]),l=Math.hypot(dx,dy);return dy<l*.035?[b[0],a[1]]:dx<l*.035?[a[0],b[1]]:b;}     // 거의 가로·세로면 반듯하게
+function draft(t,a,b){const f=E.f&(t==='l'||t==='q'?3:t==='r'||t==='e'?9:0);                         // 끌어서 그리는 것의 임시 꼴
+  if(t==='l')return {k:'l',c:E.c,w:E.w,f,p:[a,snapLine(a,b)]};
+  if(t==='q'){const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,n=[-(b[1]-a[1])/l,(b[0]-a[0])/l],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],c1=[m[0]+n[0]*l*.2,m[1]+n[1]*l*.2],c2=[m[0]-n[0]*l*.2,m[1]-n[1]*l*.2];
+    const far=c=>Math.hypot(c[0],c[1]-H),c=far(c1)<far(c2)?c1:c2;return {k:'q',c:E.c,w:E.w,f,p:[a,[cl(Math.round(c[0]),0,W),cl(Math.round(c[1]),0,H)],b]};}   // 원점 쪽으로 볼록하게
+  return {k:t,c:E.c,w:E.w,f,p:[a,b]};}
+function down(e){if(e.button>0||E.ptr)return;const now=Date.now();if(e.pointerType==='pen')penAt=now;else if(e.pointerType==='touch'&&now-penAt<1500)return;   // 펜을 쓰는 동안 손바닥은 무시
+  e.preventDefault();if(E.tx&&E.tool!=='t')txEnd(true);menu(false);
+  const p=P(e),t=E.tool,hd=e.target.closest('[data-h]'),g=e.target.closest('[data-i]'),i=g?+g.dataset.i:-1;
+  try{E.svg.setPointerCapture(e.pointerId);}catch(x){}
+  if(hd&&E.sel>=0){keep();E.ptr={id:e.pointerId,m:'h',h:+hd.dataset.h,moved:0};return;}
+  if(t==='m'){E.sel=i;if(i>=0){E.ptr={id:e.pointerId,m:'mv',a:p,src:E.o.it[i].p.map(q=>q.slice()),bx:tbox(E.o.it[i],i),moved:0};}else E.ptr={id:e.pointerId,m:'no'};paint();return;}
+  if(t==='x'){E.ptr={id:e.pointerId,m:'x',kept:0};rub(i);return;}
+  if(E.sel>=0){E.sel=-1;paint();}
+  if(t==='p'){E.ptr={id:e.pointerId,m:'p',pts:[p]};live('<path d="M'+p[0]+' '+p[1]+'"'+ink(E.c,null,1,0)+' stroke-width="'+LW[E.w]+'" stroke-linecap="round" stroke-linejoin="round"/>');return;}
+  E.ptr={id:e.pointerId,m:t,a:p,b:p,i};}
+function rub(i){if(i<0||!E.o.it[i])return;if(!E.ptr.kept){keep();E.ptr.kept=1;}E.o.it.splice(i,1);E.sel=-1;paint();}
+function move(e){const s=E.ptr;if(!s||s.id!==e.pointerId)return;const p=P(e);
+  if(s.m==='p'){const L=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const c of(L.length?L:[e])){const n=P(c),l=s.pts[s.pts.length-1];if(Math.hypot(n[0]-l[0],n[1]-l[1])>=3)s.pts.push(n);}
+    const el=q('.gp-live path',E.svg);if(el)el.setAttribute('d','M'+s.pts.map(a=>a[0]+' '+a[1]).join('L'));return;}
+  if(s.m==='x'){const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest&&el.closest('.gp-svg [data-i]');if(g)rub(+g.dataset.i);return;}
+  if(s.m==='h'){const x=E.o.it[E.sel];if(!x)return;x.p[s.h]=x.k==='l'?snapLine(x.p[1-s.h],p):p;s.moved=1;later();return;}
+  if(s.m==='mv'){const x=E.o.it[E.sel];if(!x)return;let dx=p[0]-s.a[0],dy=p[1]-s.a[1];if(!s.moved&&Math.hypot(dx,dy)<4*E.u)return;if(!s.moved){keep();s.moved=1;}
+    for(const a of s.src){dx=cl(dx,-a[0],W-a[0]);dy=cl(dy,-a[1],H-a[1]);}dx=cl(dx,Math.min(0,-s.bx[0]),Math.max(0,W-s.bx[2]));dy=cl(dy,Math.min(0,-s.bx[1]),Math.max(0,H-s.bx[3]));x.p=s.src.map(a=>[Math.round(a[0]+dx),Math.round(a[1]+dy)]);later();return;}
+  if(s.m==='no')return;
+  s.b=p;if('lqare'.includes(s.m))live(shape(draft(s.m,s.a,p),null));else if(s.m==='d')live(shape({k:'d',c:E.c,w:E.w,f:0,p:[p]},null));}
+function up(e){const s=E.ptr;if(!s||s.id!==e.pointerId)return;E.ptr=null;const p=P(e),it=E.o.it;
+  if(s.m==='h'){if(!s.moved)E.undo.pop();paint();return;}
+  if(s.m==='mv'||s.m==='no'||s.m==='x'){paint();return;}
+  if(s.m==='p'){let a=s.pts,len=0;for(let i=1;i<a.length;i++)len+=Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]);
+    keep();if(len<8)it.push({k:'d',c:E.c,w:E.w,f:0,p:[a[0]]});else{let eps=2.2,r=rdp(a,eps);while(r.length>MAXP)r=rdp(a,eps*=1.6);it.push({k:'p',c:E.c,w:E.w,f:E.f&3,p:r});}
+    if(!full())paint();return;}
+  if(s.m==='d'){keep();it.push({k:'d',c:E.c,w:E.w,f:0,p:[p]});if(!full())paint();return;}
+  if(s.m==='t'){const x=s.i>=0?it[s.i]:null;live('');if(E.tx)txEnd(true);txOpen(x&&x.k==='t'?x.p[0]:p,x&&x.k==='t'?s.i:-1);return;}
+  if(Math.hypot(p[0]-s.a[0],p[1]-s.a[1])<14*E.u){live('');say('누른 채로 끌어서 그려요');return;}
+  keep();it.push(draft(s.m,s.a,p));E.sel=it.length-1;if(!full())paint();}
+const mark=p=>'<circle class="gp-hd" cx="'+p[0]+'" cy="'+p[1]+'" r="'+r1(5*E.u)+'" stroke-width="'+r1(2*E.u)+'"/>';
+function txOpen(p,i){const x=i>=0?E.o.it[i]:null;E.tx={p,i,c:x?x.c:E.c,w:x?x.w:E.w};E.sel=-1;paint();q('.gp-tx').hidden=false;q('.gp-top').hidden=true;q('.gp-ask').hidden=true;E.ti.value=x?x.t:'';E.ti.focus({preventScroll:true});
+  if(x){const g=q('[data-i="'+i+'"]',E.svg);if(g)g.style.visibility='hidden';live(shape(x,null));}else live(mark(p));say('글자를 쓰고 ‘넣기’를 눌러요. 종이의 다른 곳을 누르면 이어서 쓸 수 있어요');}
+function txEnd(save){const s=E.tx;if(!s)return;E.tx=null;const t=tfix(E.ti.value);q('.gp-tx').hidden=true;q('.gp-top').hidden=false;E.ti.blur();
+  if(save&&t){const old=s.i>=0?E.o.it[s.i]:null;if(!old||old.t!==t){keep();const x=old||{k:'t',c:s.c,w:s.w,f:0,p:[s.p.slice()],t};x.t=t;live(shape(x,null));const b=tbox(x,-1);live('');
+      if(b[2]>W-6)x.p[0][0]=Math.max(0,Math.round(x.p[0][0]-(b[2]-W+6)));if(b[3]>H-4)x.p[0][1]=Math.round(x.p[0][1]-(b[3]-H+4));if(b[1]<4)x.p[0][1]=Math.round(x.p[0][1]+4-b[1]);if(!old)E.o.it.push(x);if(full())return;}}
+  paint();hint();}
+function setTool(t){if(E.tx)txEnd(true);menu(false);E.tool=t;E.sel=-1;paint();hint();}
+function act(g,b){const x=E.o.it[E.sel];
+  if(g==='quit'){quit();}else if(g==='quit2'){close(false);}else if(g==='stay'){q('.gp-ask').hidden=true;}
+  else if(g==='done'){if(E.tx)txEnd(true);close(true);}
+  else if(g==='undo'){undo();}else if(g==='redo'){redo();}
+  else if(g==='tok'){txEnd(true);}else if(g==='tno'){txEnd(false);}
+  else if(g==='sdel'){if(x){keep();E.o.it.splice(E.sel,1);E.sel=-1;paint();}}
+  else if(g==='sedit'){if(x&&x.k==='t')txOpen(x.p[0],E.sel);}
+  else if(g==='wipe'){if(!E.o.it.length){say('지울 것이 없어요');return;}keep();E.o.it=[];E.sel=-1;paint();say('모두 지웠어요. 되돌리기를 누르면 다시 살아나요');}
+  else if(g==='tpl'){menu(q('.gp-menu').hidden);}else if(g==='tplx'){menu(false);}
+  else if(g==='grid'){keep();E.o.g=E.o.g?0:1;paint();}
+  else if(g==='ins'){const t=TPL.find(t=>t[0]===b.dataset.v);if(!t)return;keep();for(const [k,a,c] of t[2])E.o.it.push({k,c:0,w:E.w,f:0,p:[a.slice(),c.slice()]});E.sel=-1;menu(false);if(!full()){paint();say('틀을 넣었어요. 옮기기로 자리와 크기를 바꿀 수 있어요');}}}
+function press(b){const d=b.dataset,x=E.tool==='m'?E.o.it[E.sel]:null;
+  if(d.g)return act(d.g,b);
+  if(d.t)return setTool(d.t);
+  if(d.ins!=null){const a=E.ti,i=a.selectionStart==null?a.value.length:a.selectionStart,j=a.selectionEnd==null?i:a.selectionEnd;a.setRangeText(d.ins,i,j,'end');a.dispatchEvent(new Event('input'));a.focus({preventScroll:true});return;}
+  if(d.c!=null){E.c=+d.c;if(x&&x.c!==E.c){keep();x.c=E.c;}}
+  else if(d.w!=null){E.w=+d.w;if(x&&x.w!==E.w){keep();x.w=E.w;}}
+  else if(d.f!=null){const f=+d.f;if(x){const ok=f===1?'plqare'.includes(x.k):f===2?'plq'.includes(x.k):'re'.includes(x.k);if(!ok){say('이 그림에는 쓸 수 없는 꾸밈이에요');return;}keep();x.f^=f;E.f=E.f&~f|x.f&f;}else E.f^=f;}
+  else return;
+  paint();}
+function quit(){if(E.tx)txEnd(true);if(fmt(E.o)!==E.orig){q('.gp-ask').hidden=false;q('[data-g=stay]').focus();}else close(false);}
+function close(save){const d=save?clean(fmt(E.o)):null,cb=E.cb;E.cb=null;E.ptr=null;if(E.dlg.open)E.dlg.close();else E.dlg.removeAttribute('open');
+  if(cb){if(save&&cb.onSave)cb.onSave(d);else if(!save&&cb.onCancel)cb.onCancel();}}
+function open(opt){opt=opt||{};if(!E)make();if(E.dlg.open)return false;const o=parse(opt.data||'')||{g:0,it:[]};
+  Object.assign(E,{o,orig:fmt(o),sel:-1,undo:[],redo:[],cb:opt,ptr:null,tx:null,tool:o.it.length?'m':'p'});
+  q('.gp-ask').hidden=true;q('.gp-tx').hidden=true;q('.gp-top').hidden=false;menu(false);q('.gp-h').textContent=opt.title||(o.it.length?'그래프 고치기':'그래프 그리기');q('[data-g=done]').textContent=opt.done||'넣기';
+  if(E.dlg.showModal)E.dlg.showModal();else E.dlg.setAttribute('open','');
+  E.svg.innerHTML='';fit();paint();hint();return true;}
+return {W,H,MAXL,parse,fmt,clean,svg,png,open,isOpen:()=>!!(E&&E.dlg.open),PAL};
+})();
+
 var KEY='ezwork_memo_v2',KEY1='ezwork_memo_v1',UKEY='ezwork_memoui_v1';
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
@@ -1320,7 +1639,7 @@ function fixMap(m){if(!m||typeof m!=='object')return null;var ids={};
     var id=typeof n.id==='string'&&n.id&&!ids[n.id]?n.id:uid();ids[id]=1;
     var o={id:id,x:+n.x,y:+n.y,t:String(n.t==null?'':n.t).slice(0,3000),s:['r','o','e','d'].indexOf(n.s)>=0?n.s:'o',c:(n.c|0)>=0&&(n.c|0)<COLORS.length?(n.c|0):0};
     if(+n.w>0)o.w=clamp(+n.w,60,700);if(+n.h>0)o.h=clamp(+n.h,30,3000);if(n.al==='l'||n.al==='r')o.al=n.al;if(n.bd==='d'||n.bd==='n')o.bd=n.bd;if(n.fs==='s'||n.fs==='l')o.fs=n.fs;if(n.z===-1)o.z=-1;if(n.va==='t')o.va='t';
-    if(typeof n.im==='string'&&/^[a-z0-9]{4,16}$/.test(n.im)){o.im=n.im;o.s='r';o.t='';o.w=clamp(+n.w||240,40,1600);o.h=clamp(+n.h||160,30,3000);}
+    if(typeof n.im==='string'&&/^[a-z0-9]{4,16}$/.test(n.im)){o.im=n.im;o.s='r';o.t='';o.w=clamp(+n.w||240,40,1600);o.h=clamp(+n.h||160,30,3000);if(typeof n.gp==='string'&&n.gp.length<=GPad.MAXL&&GPad.clean(n.gp)===n.gp)o.gp=n.gp;}
     if(n.ref&&typeof n.ref.id==='string'&&/^[LER][\w-]+$/.test(n.ref.id))o.ref={id:n.ref.id,lb:String(n.ref.lb||n.ref.id).slice(0,140)};
     return o;});
   var edges=(Array.isArray(m.edges)?m.edges:[]).filter(function(e){return e&&ids[e.a]&&ids[e.b]&&e.a!==e.b;}).map(function(e){var o={id:typeof e.id==='string'&&e.id?e.id:uid(),a:e.a,b:e.b,t:String(e.t==null?'':e.t).slice(0,300),d:!!e.d,ar:(e.ar==='<>'||e.ar==='-')?e.ar:'>'};
@@ -1967,7 +2286,7 @@ function moveRows(r1,r2,to){var t=curT(),n=r2-r1+1;snap(t);var rows=t.rows.splic
 
 /* ===== 개념도 ===== */
 var MP=$('#mmMap'),SV=$('#mmSvg'),sel={},selE=null,mode={link:false,src:null},drag=null,LAY={},ED=null,lastDown={t:0,x:0,y:0};
-var FONT="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif",FS=14,LH=20,PX=14,PY=9,MAXW=220;
+var FONT="'Apple SD Gothic Neo','AppleSDGothicNeo','Pretendard','EZGothic','Malgun Gothic','맑은 고딕',sans-serif",FS=14,LH=20,PX=14,PY=9,MAXW=220;
 var mctx=document.createElement('canvas').getContext('2d');
 function tw(s,fs){mctx.font=(fs||FS)+'px '+FONT;return mctx.measureText(s).width;}
 var FSZ={s:12,m:14,l:19};function nfs(n){return FSZ[n.fs]||FS;}function nlh(f){return Math.round(f*1.43);}
@@ -2074,7 +2393,7 @@ function selCtx(m){var ks=Object.keys(sel).filter(function(id){return findN(m,id
 function posCtx(){var bar=$('#mmCtx');if(!bar)return;var m=curM(),gl=$('#mmGal'),c=(!drag&&!mode.link&&U.tab==='map'&&isOpen()&&MP.parentNode!==HOLD&&!(gl&&gl.classList.contains('on')))?selCtx(m):null;
   if(!c){bar.classList.remove('on');return;}
   var multi=c.ids&&c.ids.length>1;$$('.cg',bar).forEach(function(g){var tk=' '+g.getAttribute('data-ctx')+' ';g.style.display=(tk.indexOf(' '+c.k+' ')>=0||(multi&&tk.indexOf(' multi ')>=0))?'':'none';});
-  var nn=c.ids?c.ids.length:0;$('#mmCtxL').textContent=c.k==='edge'?'→ 화살표':c.k==='img'?'🖼 그림'+(nn>1?' '+nn+'개':''):'▭ 상자'+(nn>1?' '+nn+'개':'');
+  var nn=c.ids?c.ids.length:0,isG=c.k==='img'&&nn===1&&!!findN(m,c.ids[0]).gp,gb=$('[data-m="gedit"]',bar);if(gb)gb.style.display=isG?'':'none';$('#mmCtxL').textContent=c.k==='edge'?'→ 화살표':isG?'📈 그래프':c.k==='img'?'🖼 그림'+(nn>1?' '+nn+'개':''):'▭ 상자'+(nn>1?' '+nn+'개':'');
   bar.classList.add('on');var x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
   if(c.k==='edge'){var e=findE(m,selE),A=findN(m,e.a),B=findN(m,e.b);if(A&&B)edgeGeo(e,A,LAY[A.id]||lay(A),B,LAY[B.id]||lay(B)).pts.forEach(function(q){x1=Math.min(x1,q.x);y1=Math.min(y1,q.y);x2=Math.max(x2,q.x);y2=Math.max(y2,q.y);});}
   else c.ids.forEach(function(id){var n=findN(m,id),L=LAY[id]||lay(n);x1=Math.min(x1,n.x-L.w/2);y1=Math.min(y1,n.y-L.h/2);x2=Math.max(x2,n.x+L.w/2);y2=Math.max(y2,n.y+L.h/2);});
@@ -2132,7 +2451,7 @@ function mapGrab(txt,ref){var m=curM(),t=txt.replace(/\s+/g,' ').trim(),cut=t.le
   var c=viewCenter(m),p=freeSpot(m,c.x,c.y);snap(m);var n=mkNode(m,p.x,p.y,t);n.w=260;if(ref)n.ref={id:ref.id,lb:ref.lb};sel={};sel[n.id]=1;selE=null;renderMap();save();refreshQ();
   toast(cut?'고른 글로 상자를 만들었어 (3000자가 넘어서 3000자까지만)':'고른 글로 상자를 만들었어');}
 /* 글 고치기 창 */
-function editNode(n,isNew){commitEditor();if(!n)return;if(n.im){if(IMGS[n.im])lightbox(imgURL(n.im),'');else toast('그림을 찾지 못했어');return;}var m=curM(),L=LAY[n.id]||lay(n),b=SV.getBoundingClientRect(),mb=MP.getBoundingClientRect();
+function editNode(n,isNew){commitEditor();if(!n)return;if(n.im){if(n.gp)return gpEdit(n);if(IMGS[n.im])lightbox(imgURL(n.im),'');else toast('그림을 찾지 못했어');return;}var m=curM(),L=LAY[n.id]||lay(n),b=SV.getBoundingClientRect(),mb=MP.getBoundingClientRect();
   var w=Math.max(170,L.w)*m.k,h=Math.max(L.h,L.lh*2+2*PY)*m.k,ta=document.createElement('textarea');ta.className='mm-ed';ta.value=n.t;ta.spellcheck=false;ta.placeholder='글을 쓰고 Enter (줄바꿈 Shift+Enter)';
   var top=b.top-mb.top+n.y*m.k+m.vy-h/2;if(n.va==='t'&&L.h>L.h0+1){h=Math.max(L.ch,L.lh*2+2*PY)*m.k;top=b.top-mb.top+(n.y-L.h/2)*m.k+m.vy;}
   ta.style.left=r1(b.left-mb.left+n.x*m.k+m.vx-w/2)+'px';ta.style.top=r1(top)+'px';ta.style.width=r1(w)+'px';ta.style.height=r1(h)+'px';ta.style.fontSize=r1(L.fs*m.k)+'px';ta.style.lineHeight=r1(L.lh*m.k)+'px';ta.style.fontWeight=n.fs==='l'?'700':'400';
@@ -2252,10 +2571,10 @@ MP.addEventListener('keydown',function(e){if(ED||e.target!==MP)return;var m=curM
   if(ar&&ks.length){e.preventDefault();snap(m);var st=e.shiftKey?50:10;ks.forEach(function(id){var n=findN(m,id);if(n){n.x+=ar[0]*st;n.y+=ar[1]*st;}});renderMap();save();}});
 MP.addEventListener('contextmenu',function(e){e.preventDefault();if(e.target.closest('#mmCtx'))return;commitEditor();var m=curM(),p=w2(m,e.clientX,e.clientY),n=nodeAt(m,p),ed=n?null:edgeAt(m,p),it;
   if(n){if(!sel[n.id]){sel={};sel[n.id]=1;}selE=null;renderMap();var one=Object.keys(sel).length===1;
-    it=[];if(one)it.push({v:'edit',l:n.im?'🔍 크게 보기 (더블클릭)':'✎ 글 고치기 (더블클릭·Enter)'},{v:'c_r',l:'→ 오른쪽에 이어서 새 상자 (Tab)'},{v:'c_b',l:'↓ 아래에 이어서 새 상자 (Alt+↓)'});it.push({v:'copy',l:'📋 복사 (Ctrl/⌘+C) — 다른 개념도에 붙이기'},{v:'dup',l:'⧉ 복제 (Ctrl/⌘+D)'},n.z===-1?{v:'front',l:'⬆ 맨 앞으로'}:{v:'back',l:'⬇ 맨 뒤로 (다른 상자 밑에 깔기)'},{v:'bd',l:n.bd==='d'?'━ 테두리 실선으로':'┅ 테두리 점선으로'});
+    it=[];if(one&&n.gp)it.push({v:'edit',l:'✎ 그래프 고치기 (더블클릭)'},{v:'gbig',l:'🔍 크게 보기'});else if(one)it.push({v:'edit',l:n.im?'🔍 크게 보기 (더블클릭)':'✎ 글 고치기 (더블클릭·Enter)'});if(one)it.push({v:'c_r',l:'→ 오른쪽에 이어서 새 상자 (Tab)'},{v:'c_b',l:'↓ 아래에 이어서 새 상자 (Alt+↓)'});it.push({v:'copy',l:'📋 복사 (Ctrl/⌘+C) — 다른 개념도에 붙이기'},{v:'dup',l:'⧉ 복제 (Ctrl/⌘+D)'},n.z===-1?{v:'front',l:'⬆ 맨 앞으로'}:{v:'back',l:'⬇ 맨 뒤로 (다른 상자 밑에 깔기)'},{v:'bd',l:n.bd==='d'?'━ 테두리 실선으로':'┅ 테두리 점선으로'});
     if(one&&!n.im&&n.s!=='e'&&n.s!=='d')it.push({v:'va',l:n.va==='t'?'⇕ 글을 가운데로':'⤒ 글을 위쪽으로'});
     if(n.ref){it.push({v:'jump',l:'↗ 붙인 조문으로 가기'},{v:'deleg',l:'🌳 이 조문의 위임 구조 펼치기'});if(one)it.push({v:'unref',l:'✕ 조문 연결 빼기'});}if(one&&!n.im&&(n.w||n.h))it.push({v:'auto',l:'↔ 크기 자동으로'});it.push('-',{v:'del',l:'🗑 지우기 (Delete)'});
-    openMenu(e.clientX,e.clientY,null,it,function(v){if(v==='edit')editNode(n,false);else if(v==='c_r')childDir(n,'r',true);else if(v==='c_b')childDir(n,'b',true);else if(v==='dup')dupSel();else if(v==='copy'){MP.focus({preventScroll:true});var okc=false;try{okc=document.execCommand('copy');}catch(z){}if(!okc){MCLIP=mapClip();toast('복사했어 — 붙일 곳에서 Ctrl/⌘+V');}}else if(v==='deleg')drawDeleg(n.ref,n);else if(v==='del')delSel();else if(v==='jump')jumpTo(n.ref.id);else if(v==='unref')unRef();
+    openMenu(e.clientX,e.clientY,null,it,function(v){if(v==='gbig'){if(IMGS[n.im])lightbox(imgURL(n.im),'');else toast('그림을 찾지 못했어');}else if(v==='edit')editNode(n,false);else if(v==='c_r')childDir(n,'r',true);else if(v==='c_b')childDir(n,'b',true);else if(v==='dup')dupSel();else if(v==='copy'){MP.focus({preventScroll:true});var okc=false;try{okc=document.execCommand('copy');}catch(z){}if(!okc){MCLIP=mapClip();toast('복사했어 — 붙일 곳에서 Ctrl/⌘+V');}}else if(v==='deleg')drawDeleg(n.ref,n);else if(v==='del')delSel();else if(v==='jump')jumpTo(n.ref.id);else if(v==='unref')unRef();
       else if(v==='auto'){snap(m);delete n.w;delete n.h;renderMap();save();}
       else if(v==='front'||v==='back'){snap(m);Object.keys(sel).forEach(function(id){var q=findN(m,id);if(!q)return;m.nodes.splice(m.nodes.indexOf(q),1);if(v==='front'){delete q.z;m.nodes.push(q);}else{q.z=-1;m.nodes.unshift(q);}});renderMap();save();
         if(v==='back')toast('맨 뒤로 깔았어 — 이 상자를 옮기면 안에 든 상자도 같이 움직여');}
@@ -2284,6 +2603,8 @@ function mTb(b){var m=curM(),ks=Object.keys(sel);
   if(a==='erev'){var e5=selE&&findE(m,selE);if(e5){snap(m);revEdge(e5);renderMap();save();}return;}
   if(a==='ibig'){var ni=ks.length?findN(m,ks[0]):null;if(ni&&ni.im&&IMGS[ni.im])lightbox(imgURL(ni.im),'');return;}
   if(a==='img'){$('#mmImgFile').click();return;}
+  if(a==='graph'){gpNew(false);return;}
+  if(a==='gedit'){var ng=ks.length===1?findN(m,ks[0]):null;if(ng&&ng.gp)gpEdit(ng);return;}
   if(a==='add')addCenter();else if(a==='text')textNode();else if(a==='group')groupBox();else if(a==='del')delSel();else if(a==='fit')fit();else if(a==='zin')zoomC(m.k*1.2);else if(a==='zout')zoomC(m.k/1.2);else if(a==='z100')zoomC(1);
   else if(a==='link'){mode.link=!mode.link;mode.src=null;renderMap();if(mode.link)toast('연결 모드: 이을 상자 두 개를 차례로 눌러 줘 (끝낼 땐 Esc 나 🔗 다시)');MP.focus({preventScroll:true});}}
 function mapSVG(m){var r=mapInner(m,{}),bb=bboxAll(m,r.LS),pd=24,W=Math.ceil(bb.w+pd*2),H=Math.ceil(bb.h+pd*2);
@@ -2794,6 +3115,24 @@ function imgInit(){return idb().then(function(db){return new Promise(function(re
     var dead=r[0].filter(function(key){return !used[String(key).slice(4)];});
     if(dead.length)idbDo('readwrite',function(st){var q;dead.forEach(function(key){q=st.delete(key);});return q;}).catch(function(){});})
   .catch(function(){}).then(function(){IMGRDY=true;IMGV++;if(isOpen()){renderMap();stRefresh();refreshMapImgs();fileChips();}});}
+/* ===== 그래프 그리기 (v1.7) — 그리는 판 GPad 로 그린 것을 개념도의 그림 상자로 =====
+   gpNew(blk): 새 그래프. blk=true 면 새 개념도 블록에, 아니면 지금 개념도에(없으면 만들어서).
+   gpEdit(n): 그래프 상자를 다시 그리는 창으로. 넣으면 그림(n.im)과 글자 줄(n.gp)을 같이 바꾼다(↶ 로 되돌릴 수 있음). */
+function gpNew(blk){commitEditor();closePop();GPad.open({title:'그래프 그리기',done:'넣기',onSave:function(d){if(!d){toast('그린 것이 없어서 넣지 않았어');return;}
+    if(blk){if(!addBlk('m',{quiet:true}))return;}else needK('m');gpPut(d,null);}});}
+function gpEdit(n){commitEditor();closePop();var id=n.id,mid=curM().id;GPad.open({data:n.gp,title:'그래프 고치기',done:'고치기',onSave:function(d){
+    if(curM().id!==mid||!findN(curM(),id))return toast('고치던 그래프를 찾지 못했어');if(!d)return toast('다 지워서 빈 그래프야 — 예전 그림을 그대로 뒀어 (없애려면 상자를 골라 Delete)');if(d===findN(curM(),id).gp)return;gpPut(d,id);}});}
+function gpPut(d,nid){GPad.png(d,1.5).then(function(u){if(!IMG_RE.test(u)||u.length>2500000)throw new Error('big');
+    return new Promise(function(res,rej){var im=new Image();im.onload=function(){res([u,im.naturalWidth,im.naturalHeight]);};im.onerror=rej;im.src=u;});})
+  .then(function(r){var m=curM(),W=r[1],H=r[2],n=nid?findN(m,nid):null;if(!W||!H||(nid&&!n))throw new Error('gone');
+    var id=uid();putImg(id,r[0]);snap(m);
+    if(n){n.im=id;n.gp=d;n.h=Math.max(30,Math.round(n.w*H/W));}
+    else{var b=SV.getBoundingClientRect(),w=Math.round(clamp(W*0.3,150,Math.min(520,Math.max(150,(b.width-60)/m.k)))),h=Math.max(30,Math.round(w*H/W)),p=w2(m,b.left+b.width/2,b.top+b.height/2),i;
+      for(i=0;i<8&&overlaps(m,p.x,p.y,w,h);i++){p.x+=30;p.y+=30;}
+      n={id:uid(),x:snapV(p.x),y:snapV(p.y),t:'',s:'r',c:7,w:w,h:h,im:id,gp:d};m.nodes.push(n);}
+    LAY[n.id]=lay(n);sel={};sel[n.id]=1;selE=null;mode.link=false;mode.src=null;renderMap();save();MP.focus({preventScroll:true});
+    toast(nid?'그래프를 고쳤어':'그래프를 넣었어 — 더블클릭(또는 고른 뒤 ✎ 그래프 고치기)으로 다시 고칠 수 있어');})
+  .catch(function(){toast('그래프를 그림으로 만들지 못했어 — 다시 해 봐');});}
 function imgNodeSVG(n,L,o){var x=n.x-L.w/2,y=n.y-L.h/2,s=[],on=o.sel&&o.sel[n.id],hit=o.hit&&o.hit.n[n.id],dim=o.hit&&!hit,src=(o.ui||o.pv)?imgURL(n.im):(IMGS[n.im]||''),ih=L.ih;
   s.push('<g class="nd im'+(on?' sel':'')+'" data-id="'+n.id+'" transform="translate('+r1(x)+','+r1(y)+')"'+(dim?' opacity="0.33"':'')+'>');
   if(hit)s.push(shapeSVG('r',L.w,L.h,5,'#fde047','#facc15',1));
@@ -3143,7 +3482,7 @@ function noteHead(n){var g=n.g&&grpById(n.g),tg=(n.tags||[]).map(function(t){ret
   return '<div class="mm-nt"><div class="nn" contenteditable="true" spellcheck="false" data-ph="노트 제목">'+esc(n.name)+'</div><div class="tg">'+tg+'<button type="button" class="mm-b" data-act="tagAdd" title="이 노트에 태그 달기 (목록에서 태그로 모아 볼 수 있어)">＋ 태그</button>'+
     '<button type="button" class="mm-b" data-act="grpSet" title="이 노트를 넣을 묶음 고르기">📁 '+(g?esc(grpPath(g)):'묶음 없음')+' ▾</button><button type="button" class="mm-b" data-act="fileAdd" title="이 노트에 파일 붙이기 — 워드·엑셀·PDF·그림 등 (한 파일 '+fileSz(FILE_MAX)+'까지 · 한 노트 '+FILE_PER+'개 · 파일을 노트 위로 끌어다 놓아도 돼)">📎 파일 첨부</button><button type="button" class="mm-b'+(n.pin?' on':'')+'" data-act="pin" title="'+(n.pin?'고정 풀기':'노트 목록 맨 위 「📌 고정」 칸에 두기')+'">📌 '+(n.pin?'고정됨':'고정')+'</button><button type="button" class="mm-b" data-act="docx" title="이 노트를 워드 파일(.docx)로 내려받기 — 글·강조 상자·표(칸 색·정렬)·개념도 그림·첨부 목록">⬇ 워드</button><button type="button" class="mm-b" data-act="mailcp" title="메일 본문에 붙일 수 있게 복사 — 아웃룩·메일 쓰기 창에서 Ctrl+V (표·굵게·색 그대로)">✉ 메일용 복사</button><span class="cn" title="'+esc(noteCnt(n)+'\n'+noteDatesT(n))+'">'+noteDates(n)+'</span>'+(window.EZ_NOTE_EXTRA?window.EZ_NOTE_EXTRA(n.id):'')+'</div>'+filesHTML(n)+
     (U.tip?'<div class="tip"><span>💡 메모장이 <b>노트</b> 방식으로 바뀌었어. 예전 표·개념도 페이지가 노트 한 장씩이 됐고 내용은 그대로야. 같은 주제는 위 <b>⋯ → 다른 노트에 합치기</b>로 한 장에 모으고, 맨 아래 <b>＋ 표 · ＋ 개념도 · ＋ 글</b>로 이어서 써.</span><button type="button" class="mm-b" data-act="tipOff">알겠어</button></div>':'')+'</div>';}
-function addBar(n){return '<div class="mm-addbar"><span>'+(n.items.length?'이 노트에 이어서':'빈 노트야 — 무엇부터 쓸까?')+'</span><button type="button" class="mm-b" data-add="t" title="새 표 블록">＋ 표</button><button type="button" class="mm-b" data-add="m" title="새 개념도 블록">＋ 개념도</button>'+
+function addBar(n){return '<div class="mm-addbar"><span>'+(n.items.length?'이 노트에 이어서':'빈 노트야 — 무엇부터 쓸까?')+'</span><button type="button" class="mm-b" data-add="t" title="새 표 블록">＋ 표</button><button type="button" class="mm-b" data-add="m" title="새 개념도 블록">＋ 개념도</button><button type="button" class="mm-b" data-add="g" title="그래프 그리기 — 축·곡선·점·글자를 마우스나 손가락·펜으로 그려서 넣기 (새 개념도 블록에 그림으로 들어가)">＋ 그래프</button>'+
   '<button type="button" class="mm-b" data-add="x" title="글 블록 — 제목·문단·목록">＋ 글</button><button type="button" class="mm-b" data-add="c" title="강조 상자 — 💡 암기 · ⚠ 주의 · 📌 핵심 · ❓ 의문 · ✅ 결론">＋ 강조 상자 ▾</button>'+
   '<button type="button" class="mm-b" data-act="tplAdd" title="양식의 블록을 이 노트 뒤에 한꺼번에 붙이기 — 📝 회의록 · 📋 업무 정리 · ⚖ 비교 정리 · 🧩 검토 메모 · 내 양식">📄 양식 ▾</button></div>';}
 /* 역링크: 다른 노트의 표 칸·글에 있는 🔗 노트 링크를 모아 「이 노트를 가리키는 곳」으로 */
@@ -3430,7 +3769,7 @@ P.addEventListener('mousedown',function(e){if(e.target.closest('.mm-tb button,.m
 P.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!P.contains(b)||b.closest('#mmRes')||b.closest('#mmTblBox')||b.closest('#mmGal'))return;
   if(b.dataset.tab){setTab(b.dataset.tab);return;}var a=b.dataset.act;
   if(b.id==='mmFold'||a==='fold')return foldClick(b);if(a==='foldOn')return reconnect();
-  if(b.dataset.b)return blkBtn(b);if(b.dataset.add){if(b.dataset.add==='c'){var ra=b.getBoundingClientRect();return openMenu(ra.left,ra.bottom+4,'어떤 강조 상자를 넣을까?',CALL.slice(1).map(function(c,i){return {v:i+1,l:c[0]+' '+c[1]};}),function(v){addBlk('c',{c:v});});}return addBlk(b.dataset.add);}
+  if(b.dataset.b)return blkBtn(b);if(b.dataset.add){if(b.dataset.add==='g')return gpNew(true);if(b.dataset.add==='c'){var ra=b.getBoundingClientRect();return openMenu(ra.left,ra.bottom+4,'어떤 강조 상자를 넣을까?',CALL.slice(1).map(function(c,i){return {v:i+1,l:c[0]+' '+c[1]};}),function(v){addBlk('c',{c:v});});}return addBlk(b.dataset.add);}
   if(b.dataset.x)return txFmt(b.dataset.x);if(a==='side')return sideTog();if(a==='tagAdd')return tagAdd(b);if(a==='grpSet')return grpSet(b);if(a==='nlink')return nlinkClick(b);if(a==='tipOff'){U.tip=0;saveU();var tp=$('.mm-nt .tip',DOC);if(tp)tp.parentNode.removeChild(tp);return;}
   if(a==='sortMenu')return sortMenu(b);if(a==='selMode')return selMode();if(a==='docx')return docxNote();if(a==='mailcp')return mailCopy();if(a==='tdocx')return docxTable();if(a==='pin')return pinTog(curN());if(a==='qopen')return qOpen();if(a==='lsMenu')return lsMenu(b);if(a==='grpNew'){var gN=grpNew();save();renderAll();return grpRen(gN.id);}if(a==='callout'){var cxb=curX(),rcb=b.getBoundingClientRect();if(!cxb){toast('먼저 글 블록을 눌러 줘');return;}return callMenu(cxb.id,rcb.left,rcb.bottom+4);}
   if(a==='fileAdd'){$('#mmAttFile').click();return;}if(a==='fileChip')return fileChipMenu(b);if(a==='close')return openMemo(false);if(a==='wide')return wide();if(a==='file')return fileMenu(b);
@@ -3493,7 +3832,7 @@ try{document.dispatchEvent(new Event('mm-ready'));}catch(e){}
 var APP_SRC_HTML="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
 var LOGO_SRC="";
 /* ================================================================
-   업무 메모장 v1.5.2 (2026-12-04) — 업무도구 템플릿 v1.4 기반 · v1.5.2: 노트 날짜를 YY/MM/DD 로(시각은 풍선 도움말) · v1.5.1: 노트 여러 개 고른 채 위 🗑·맥 delete 키로도 한꺼번에 휴지통 · v1.5: 워드(.docx) 내려받기(노트·표) · 메일용 복사 · 회의록 개요 칸(일시·장소·참석자·주제)(메모장 덧칠 11) · v1.4: 노트 날짜(만든 날·고친 날) · 정렬(새 노트 맨 위) · 하위 묶음 3단계 · 📌 고정 · 🕘 최근 본 노트 · 🔎 빠른 열기(Ctrl/⌘+P) · 글머리기호(메모장 덧칠 8) · v1.3: 작성 예시 노트 3개 · 메모 하단 도움말 기본 펼침 · 노트 목록 너비 조절(메모장 덧칠) · v1.2: 노트 파일 첨부(메모장 덧칠) · 데스크탑 알림(브라우저 밖 화면) 쉽게 켜기 · 탭 재우기 막기 · v1.1.1: 지우기 재확인(노트·블록·묶음·휴무일) · v1.1: 백업 복원 합치기 · 양쪽에서 고친 노트는 사본 · 터치 주 보기 · 아이패드판(build.py ipad)
+   업무 메모장 v1.7 (2026-12-29) — v1.7: 📈 그래프 그리기(개념도에 축·곡선·점·글자를 직접 그려 넣고 다시 고치기 — 메모장 덧칠 13, gpad.js) · v1.6: 맥용·윈도우용 설치형 웹앱(web.js) · 업무망 PC 「앱처럼 열기」 바로 가기 카드 · 업무도구 템플릿 v1.5 기반 · v1.5.3: 글꼴 — 맥 Apple SD Gothic Neo, 윈도우 내장 Pretendard(+EZGothic 보충) · v1.5.2: 노트 날짜를 YY/MM/DD 로(시각은 풍선 도움말) · v1.5.1: 노트 여러 개 고른 채 위 🗑·맥 delete 키로도 한꺼번에 휴지통 · v1.5: 워드(.docx) 내려받기(노트·표) · 메일용 복사 · 회의록 개요 칸(일시·장소·참석자·주제)(메모장 덧칠 11) · v1.4: 노트 날짜(만든 날·고친 날) · 정렬(새 노트 맨 위) · 하위 묶음 3단계 · 📌 고정 · 🕘 최근 본 노트 · 🔎 빠른 열기(Ctrl/⌘+P) · 글머리기호(메모장 덧칠 8) · v1.3: 작성 예시 노트 3개 · 메모 하단 도움말 기본 펼침 · 노트 목록 너비 조절(메모장 덧칠) · v1.2: 노트 파일 첨부(메모장 덧칠) · 데스크탑 알림(브라우저 밖 화면) 쉽게 켜기 · 탭 재우기 막기 · v1.1.1: 지우기 재확인(노트·블록·묶음·휴무일) · v1.1: 백업 복원 합치기 · 양쪽에서 고친 노트는 사본 · 터치 주 보기 · 아이패드판(build.py ipad)
    📅 일정(캘린더·알림) + 📝 메모(상속증여세법 3단비교 메모장을 가져온 노트·표·개념도·글·양식)
    - 일정 데이터 S 는 localStorage CONFIG.storeKey, 메모는 메모장이 'ezwork_memo_v2'(+ 그림 IndexedDB 'ezwork_memo_fs')에 따로 저장
    - 저장 폴더(EZFS)·HTML로 저장·전체 백업은 일정 + 메모를 한 덩어리로 다룬다
@@ -3502,7 +3841,7 @@ var LOGO_SRC="";
 (function(){
 'use strict';
 var CONFIG={
-  name:'업무 메모장', ver:'v1.5.2', defaultMode:'hc', dept:'',
+  name:'업무 메모장', ver:'v1.7', defaultMode:'hc', dept:'',
   storeKey:'ezTool.workmemo.cal',
   prefKey:'ezTool.workmemo.pref',
   firedKey:'ezTool.workmemo.fired',
@@ -3810,7 +4149,10 @@ function renderMini(){var c=pd(V.mc),first=new Date(c.getFullYear(),c.getMonth()
   for(var w=0;w<7;w++){var wd=(w+PF.wk0)%7;h.push('<div class="w'+(wd===0?' sun':wd===6?' sat':'')+'">'+WD[wd]+'</div>');}
   for(var i=0;i<42;i++){var d=addD(a,i),wd2=dow(d);h.push('<button data-md="'+d+'" class="'+[pd(d).getMonth()!==c.getMonth()?'o':'',d===t?'today':'',d===V.sel?'sel':'',wd2===0?'sun':wd2===6?'sat':'',holName(d)?'hol':'',has[d]?'has':''].join(' ')+'" title="'+esc(fullD(d)+(holName(d)?' · '+holName(d):''))+'">'+pd(d).getDate()+'</button>');}
   h.push('</div>');$('#miniCal').innerHTML=h.join('');}
-$('#miniCal').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.mc){var c=pd(V.mc);V.mc=ymd(new Date(c.getFullYear(),c.getMonth()+(+b.dataset.mc),1));renderMini();return;}calGoto(b.dataset.md);});
+$('#miniCal').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.mc){miniMove(+b.dataset.mc);return;}calGoto(b.dataset.md);});
+/* v1.5.4: 작은 달력 ◀ ▶ → 큰 달력도 같은 달로(월 = 그 달, 주·목록 = 그 달 1일부터, 이번 달이면 오늘부터). 고른 날(V.sel)은 그대로 */
+function miniMove(n){var c=pd(V.mc),t=todayS(),d=ymd(new Date(c.getFullYear(),c.getMonth()+n,1));if((PF.view||'month')!=='month'&&d.slice(0,7)===t.slice(0,7))d=t;V.date=d;V.mc=d;renderCal();
+  var f=$('#miniCal [data-mc="'+n+'"]');if(f)f.focus({preventScroll:true});}
 function renderSideDay(){var d=V.sel||todayS(),L=allOcc(d,d,false),now=Date.now(),hn=holName(d);
   $('#sideDayTitle').textContent=(d===todayS()?'오늘 · ':'')+mdw(d);$('#sideDayN').textContent=(hn?hn+' · ':'')+L.length+'건';
   $('#sideDay').innerHTML=(L.length?L.map(function(o){return '<div class="nx-it'+(+occEnd(o)<=now?' muted':'')+'" data-occ="'+esc(o.key)+'"><span class="dot '+kc(o.e)+'"></span><span class="tm">'+esc(o.e.s?o.e.s+'~'+o.e.e:'종일')+'</span><span class="tt">'+esc(o.e.t)+'</span></div>';}).join(''):'<div class="empty-note" style="padding:8px">일정이 없어요</div>')+
@@ -3983,8 +4325,24 @@ function renderSet(){
 /* ================= 🔒 관리자 ================= */
 function fullState(){return {cal:VIEW_ONLY?realS:S,memo:window.MM?MM.data():null};}
 function storeUse(){var n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);n+=k.length+(localStorage.getItem(k)||'').length;}}catch(e){}return n;}
-function renderAdmin(){var n=storeUse(),pc=Math.round(n/5200000*100);$('#storeUse').innerHTML='브라우저 저장 공간 사용: 약 '+(n*2/1048576).toFixed(1)+'MB ('+pc+'%)'+(pc>=70?' — <b style="color:var(--neg)">70%를 넘었어요. 백업을 받아 두고 캡처 그림이 많은 노트를 정리해 주세요.</b>':'')+' · 캡처 그림·첨부 파일은 따로(IndexedDB) 저장돼요.'+(function(){var s=window.MM?MM.stats():{};return s.files?' 첨부 파일 '+s.files+'개 · '+fmtSize(s.fileBytes)+' (한 파일 5MB · 전체 30MB까지).':'';})();renderHtmlInfo();}
+function renderAdmin(){var n=storeUse(),pc=Math.round(n/5200000*100);$('#storeUse').innerHTML='브라우저 저장 공간 사용: 약 '+(n*2/1048576).toFixed(1)+'MB ('+pc+'%)'+(pc>=70?' — <b style="color:var(--neg)">70%를 넘었어요. 백업을 받아 두고 캡처 그림이 많은 노트를 정리해 주세요.</b>':'')+' · 캡처 그림·첨부 파일은 따로(IndexedDB) 저장돼요.'+(function(){var s=window.MM?MM.stats():{};return s.files?' 첨부 파일 '+s.files+'개 · '+fmtSize(s.fileBytes)+' (한 파일 5MB · 전체 30MB까지).':'';})();renderHtmlInfo();renderAppw();}
 $('#btnBackup').addEventListener('click',function(){backupNow('백업');});
+/* 🖥 앱처럼 열기(v1.6) — 인터넷이 안 되는 업무망 윈도우 PC: 이 파일을 주소창 없는 창으로 여는 바로 가기를 만들게 돕는다.
+   크롬·엣지의 --app= 값은 영문·숫자 주소만 받는다(한글이 그대로 있으면 빈 화면) → location.href 처럼 %XX 로 바꾼 주소를 그대로 쓴다.
+   바로 가기 「항목 위치」 칸은 260자까지라, 한글 폴더가 길면 넘친다 → 짧은 영문 폴더(C:\\workmemo)로 옮기라고 알린다. */
+function appwOn(){return location.protocol==='file:'&&(/Win/i.test(navigator.platform||'')||!!window.__EZ_WIN_TEST);}
+function appwCmd(){var u=location.href.replace(/[?#].*$/,''),edge=/Edg\//.test(navigator.userAgent),exe=edge?'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe':'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';return {s:'"'+exe+'" --app="'+u+'"',edge:edge};}
+function appwIsApp(){try{return matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}}
+function renderAppw(){var c=$('#appwCard');if(!c)return;if(!appwOn()){c.hidden=true;return;}c.hidden=false;var k=appwCmd(),long=k.s.length>255,nv=/_v\d/i.test(decodeURIComponent(location.pathname));
+  $('#appwBody').innerHTML=(appwIsApp()?'<div class="perm ok" style="align-self:flex-start">✔ 지금 앱 창으로 열려 있어요</div>':'<p class="desc">바탕화면 바로 가기를 한 번만 만들어 두면, 인터넷이 없어도 주소창 없는 <b>앱 창</b>으로 열려요. 일정과 메모는 지금 쓰던 그대로예요('+(k.edge?'엣지':'크롬')+'에 저장된 것).</p>')+
+    (long?'<div class="appw-warn"><b>파일이 있는 폴더 이름이 길어서 바로 가기를 만들 수 없어요.</b> 이 파일을 <b>C:\\workmemo</b> 폴더에 <b>workmemo.html</b> 이름으로 옮긴 뒤, 그 파일을 열어 여기로 다시 와 주세요. 옮겨도 일정과 메모는 그대로예요.</div>'
+      :'<ol class="appw-steps"><li>「바로 가기 주소 복사」를 눌러요.</li><li>바탕화면 빈 곳을 <b>오른쪽 클릭 → 새로 만들기 → 바로 가기</b>.</li><li>「항목 위치 입력」 칸에 <b>붙여 넣고(Ctrl+V)</b> 다음 → 이름은 <b>업무 메모장</b> → 마침.</li><li>만든 아이콘을 두 번 눌러 열어요. 작업 표시줄 아이콘을 오른쪽 클릭해 <b>고정</b>해 두면 편해요.</li></ol>'+
+      '<div class="appw-cmd" id="appwTxt">'+esc(k.s)+'</div><div class="row"><button class="btn pri" id="appwCopy">바로 가기 주소 복사</button></div>'+
+      (nv?'<div class="appw-warn">파일 이름에 판 번호가 있어요. 새 판을 받을 때마다 바로 가기를 다시 만들지 않으려면 파일 이름을 <b>workmemo.html</b>로 바꾼 뒤 만드세요. 새 판은 같은 이름으로 덮어쓰면 돼요.</div>':''))+
+    '<p class="desc">출근할 때 저절로 열리게 하려면: <b>윈도우 키 + R → shell:startup → 확인</b>, 열린 폴더에 바로 가기를 복사해 넣어요(회사 정책으로 막혀 있을 수 있어요).</p>';
+  var b=$('#appwCopy');if(b)b.addEventListener('click',function(){copyText(k.s,$('#appwTxt')).then(function(ok){toast(ok?'복사했어요 — 바탕화면에서 오른쪽 클릭 → 새로 만들기 → 바로 가기 → Ctrl+V':'자동 복사가 막혀 있어요 — 주소를 골라 두었으니 Ctrl+C 를 눌러 주세요.',6000);});});}
+function copyText(s,el){function old(){try{var r=document.createRange(),g=getSelection();r.selectNodeContents(el);g.removeAllRanges();g.addRange(r);return document.execCommand('copy');}catch(e){return false;}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(s).then(function(){return true;},old);return Promise.resolve(old());}
 function backupNow(tag){var st=fullState();download('업무메모장_'+tag+'_'+ymd(new Date())+'.json',JSON.stringify({app:'ez-workmemo',ver:CONFIG.ver,at:new Date().toISOString(),data:st},null,1),'application/json');}
 $('#fileRestore').addEventListener('change',function(){var f=this.files[0];this.value='';if(!f)return;if(viewGuard())return;var rd=new FileReader();
   rd.onload=function(){try{var j=JSON.parse(rd.result),d=j&&j.data;if(!d||!d.cal||!Array.isArray(d.cal.evs)||!d.memo||!Array.isArray(d.memo.notes))throw 0;
@@ -4155,6 +4513,8 @@ function pwaStart(){PW.app=pwIsApp();if(!PW.first){PW.first=new Date().toISOStri
 restore();setMode(PF.mode||CONFIG.defaultMode,true);
 document.title=CONFIG.name;$('#appName').textContent=CONFIG.name;$('#verTag').textContent=CONFIG.ver;
 $$('img[data-logo]').forEach(function(i){i.src=LOGO_SRC;});
+var APP_ICON='';   /* v1.6: 창·작업 표시줄·탭 아이콘(앱 창으로 열 때 이 그림이 보임) */
+if(APP_ICON&&!$('link[rel~=icon]')){var icl=document.createElement('link');icl.rel='icon';icl.type='image/png';icl.href=APP_ICON;document.head.appendChild(icl);}
 document.addEventListener('DOMContentLoaded',function(){
   if(!window.MM){toast('메모장을 불러오지 못했어요 — 페이지를 새로고침해 주세요.',6000);return;}
   V.view=PF.view||'month';go(PF.pg||'home');handleEmbedded();
